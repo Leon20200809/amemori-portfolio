@@ -8,7 +8,7 @@
 ## 章本文ブランチへの切替と照合結果
 
 - 表紙・ナビは `75ba7cd` 固定で、[PR #3](https://github.com/Leon20200809/amemori-portfolio/pull/3) を `main`（`90d39e5`）へマージ済み。旧PR #1はクローズ。章本文は `feat/chapter-content`（Draft PR #2）だけで継続し、公開は別決裁。
-- Cloudflare Workersの自動ビルドはmainのみとする方針。非本番のPreview BuildsはOFFを確認するまで、章本文の追加pushを見合わせる。
+- Cloudflare Workersの自動ビルドはmainのみ。司令官から設定変更済みの連絡を受け、章本文の作業ブランチへのpushを再開する。本番公開は別決裁。
 - p09の案内板は、p07フォルダの `IMG_0376.PNG` が原稿の同場面と一致。p07とp09で再利用する。p09の学校新聞は引き続き未照合。
 - 各章の採用素材と残件は [受領表](asset-intake.csv) を参照。以下の章別指示・Drive在庫は着手時点の記録。
 
