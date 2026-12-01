@@ -1,0 +1,17 @@
+---
+import type { Chapter } from "../data/portfolio";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter: { id, title, number } } = Astro.props;
+---
+
+<section class="p-chapter" aria-labelledby={id}>
+  <h2 class="p-chapter__title" id={id} tabindex="-1">
+    <span>{number}</span>
+    <span>{title}</span>
+  </h2>
+  <slot />
+</section>
