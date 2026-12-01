@@ -114,7 +114,10 @@ body {
   margin: 0;
   padding: 0.25rem 0.75rem 0.75rem;
   list-style: none;
-  max-block-size: min(29rem, calc(100dvh - var(--toc-bar) - 1rem));
+}
+
+.p-contents__panel {
+  max-block-size: min(32rem, calc(100dvh - var(--toc-bar) - 1rem));
   overflow-y: auto;
   background: var(--color-paper);
 }
@@ -124,7 +127,7 @@ body {
   position: static;
 }
 
-.p-contents__menu[data-enhanced] .p-contents__list {
+.p-contents__menu[data-enhanced] .p-contents__panel {
   position: absolute;
   inset: 100% 0 auto;
   border-block-end: 1px solid var(--color-rule);
@@ -242,7 +245,6 @@ body {
   }
 
   .p-contents__rail .p-contents__list {
-    max-block-size: none;
     padding-inline: 0.25rem;
     font-size: 0.875rem;
   }

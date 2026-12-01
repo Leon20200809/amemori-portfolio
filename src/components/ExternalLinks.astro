@@ -1,0 +1,97 @@
+---
+const links = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&utm_source=qr",
+    icon: "camera",
+  },
+  {
+    label: "制作依頼",
+    href: "https://coconala.com/users/18892",
+    icon: "message",
+  },
+  {
+    label: "素材販売",
+    href: "https://coconala.com/contents_market/search?user_id=18892",
+    icon: "bag",
+  },
+] as const;
+---
+
+<ul class="p-external-links" role="list" aria-label="外部リンク">
+  {links.map(({ label, href, icon }) => (
+    <li>
+      <a
+        class="p-external-links__link"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${label}（新しいタブで開きます）`}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true" focusable="false">
+          {icon === "camera" && (
+            <>
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+              <circle cx="12" cy="12" r="3.8" />
+              <circle cx="17.2" cy="6.9" r="0.85" fill="currentColor" stroke="none" />
+            </>
+          )}
+          {icon === "message" && (
+            <path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm2.5 5h9m-9 4h6" />
+          )}
+          {icon === "bag" && (
+            <path d="M5 8h14l1.2 12H3.8L5 8Zm3.5 2V7a3.5 3.5 0 0 1 7 0v3" />
+          )}
+        </svg>
+        <span>{label}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .p-external-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.125rem;
+    margin: 0 0.625rem;
+    padding: 0.5rem 0 0.625rem;
+    border-block-start: 1px solid var(--color-rule);
+    list-style: none;
+  }
+
+  .p-external-links__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0.25rem 0.125rem;
+    color: inherit;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .p-external-links__link svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .p-external-links__link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .p-external-links__link:hover {
+      color: var(--color-focus);
+    }
+  }
+</style>

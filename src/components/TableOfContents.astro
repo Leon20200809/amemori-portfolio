@@ -1,16 +1,21 @@
 ---
 import ContentsList from "./ContentsList.astro";
+import ExternalLinks from "./ExternalLinks.astro";
 import { chapters } from "../data/portfolio";
 ---
 
 <nav class="p-contents" id="contents" aria-label="目次">
   <details class="p-contents__menu">
     <summary class="p-contents__toggle">目次</summary>
-    <ContentsList chapters={chapters} />
+    <div class="p-contents__panel">
+      <ContentsList chapters={chapters} />
+      <ExternalLinks />
+    </div>
   </details>
   <div class="p-contents__rail">
     <p class="p-contents__heading">目次</p>
     <ContentsList chapters={chapters} />
+    <ExternalLinks />
   </div>
 </nav>
 
