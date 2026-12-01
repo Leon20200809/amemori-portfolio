@@ -30,7 +30,7 @@
 - ルートの`wrangler.jsonc`は`name: amemori-portfolio`、`assets.directory: ./dist`。公開基盤のURLは https://amemori-portfolio.kindlyhearted666.workers.dev/ 。`main`へのpushによる自動ビルド・デプロイを確認済み（確認コミット：`dcf22f2`）。
 - LRは準備済みの`feat/cover-navigation`を継続し、既存Draft PRを更新する。`main`への直接push、merge、公開は司令官の承認後とする。
 - **今回の対象は、表紙・共通レイアウト・PC左Sticky目次／SP上部の開閉目次・全10章の見出しとアンカーのみ。p03・p04・p07を含む各章の本文・作品配置は後続で扱う。**
-- 素材は[Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)から段階的に受け取る。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)は存在とリンク所持者のアクセス権を確認済み。リポジトリへは未取込のため、LRが取得・配置する。他章の素材は今回未点検である。
+- 素材は[Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)から段階的に受け取る。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)は存在とリンク所持者のアクセス権を確認済み。`8f04ce1`でsrc/assets/works/cover.pngへ取り込み済み。他章の素材は今回未点検である。
 - 速度を優先し、チェックサム検証や資料全体の再監査を着手・提出条件にしない。
 
 ### 確定と提案の境界
@@ -108,6 +108,8 @@ p12の「全40種類（PNG 128x128px）」「無料でご利用いただけま�
 
 - 目次を押すと該当見出しに移動する。JavaScriptを無効にしても機能する。
 - PCでは左目次をSticky表示し、SPでは上部の目次を開閉できる。目次項目は同じ10章・同じ順序にする。
+- スクロールスパイを実装し、読んでいる章を目次の文字色と太字で示す。PC/SPは同じ現在章を参照する。通常のスクロールではURLや履歴を書き換えない。
+- 目次リンクのホバーは下線を出さず、文字色を変える。キーボードのfocus-visible枠は維持する。詳細はnavigation-proposal.mdを参照する。
 - キーボードでリンクを順に操作でき、フォーカス位置が見える。
 - 後続で章の本文を展開する際は、各章末またはページ末の「目次へ」「ページ上部へ」リンクも必要に応じて整える。
 - 既存の販売先・SNS・配布先への案内は、フォームを設けない場合も元原稿に沿って残す。
@@ -166,7 +168,7 @@ p12の「全40種類（PNG 128x128px）」「無料でご利用いただけま�
 
 **必要なのは掲載用の完成画像。レイヤー付きの制作ファイルは必須ではない。** [Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)からPNG、JPEG、WebP等を元のファイル名のまま段階的に受け取る。ZIPやp01、p03〜p12等のフォルダ分けは任意。p02の目次用に作品画像を書き出す必要はない。
 
-今回は[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）から進める。LRが取得してsrc/assets/works配下へ配置し、実画像を確認してasset-intake.csvの`P01-A`を更新する。未受領の章は見出しとアンカーだけにし、全画像の受領を待たない。
+表紙は[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）を使用。`8f04ce1`でsrc/assets/works/cover.pngへ配置し、asset-intake.csvの`P01-A`を更新済み。未受領の章は見出しとアンカーだけにし、全画像の受領を待たない。
 
 ### 書き出しの粒度
 
@@ -215,6 +217,23 @@ Astro公式では静的構成とオンデマンド描画を区別し、Cloudflar
 | 配信設定 | 既存のルートwrangler.jsoncを使用。Workers Static Assets、assets.directoryは./dist |
 
 上記のファイル名は実装の見通しを示す提案。構造を過剰に細分化しない。既存ファイルが追加されていた場合は先に読み、既存の運用へ合わせる。
+
+### セクション単位のファイル分割（2026-12-01追加・採用済み）
+
+司令官がWordPressでセクション別のテンプレートを扱う時と同様に、修正対象をファイル名から見つけられる構成にする。Astroのコンポーネントで表紙・目次・各章を分け、index.astroにはページを組み立てる順番が見える状態を保つ。[Astro公式：コンポーネント](https://docs.astro.build/en/basics/astro-components/)
+
+| 役割 | 分割の目安 |
+| --- | --- |
+| 全体の組み立て | src/pages/index.astro |
+| html・head・共通スタイル | src/layouts/BaseLayout.astro |
+| 表紙 | src/components/sections/Cover.astro |
+| PC/SPの目次と開閉・現在章表示 | src/components/TableOfContents.astro。既存ContentsList.astroを引き続き利用 |
+| 各章 | 本文を追加する段階でsrc/components/sections/AboutSection.astro、AsakusaBookSection.astro等へ1章1ファイル |
+| 章の共通情報 | src/data/portfolio.ts等の1か所でID・名称・順序を管理 |
+
+今回の追加修正では、共通枠・表紙・目次・章データを分ける。見出しだけの10章は共通描画を維持できる。各章の本文・作品配置を作る時に、その章のファイルへ移す。具体的な名前は既存コードとの整合を優先する。
+
+色・文字・余白等の共通ルールは共通CSSで管理し、章固有の配置は該当章で追えるようにする。今回、CSS全体の書き直しは必要ない。分割による余分なラッパーでGrid・Stickyの親子関係を変えず、既存の章ID・リンク先・スマホ目次の開閉を維持する。
 
 ### データを分ける基準
 
@@ -298,6 +317,7 @@ Workers公式Preview用URLの既定noindexと、通常の本番workers.devを区
 - 原稿どおりの10章の見出し・順序・アンカーが揃い、全目次リンクで該当箇所へ移動できる。各章の本文・作品は今回の条件に含めない。
 - 390pxと1280pxで表紙・目次のスクリーンショットを提出し、320pxでも意図しない横はみ出しがない。
 - 目次の開閉とリンクをキーボードで操作でき、フォーカス位置が分かる。
+- セクション単位のファイル分割方針に沿って共通枠・表紙・目次を分離し、クリック・手動スクロール・直接の章リンクで現在章表示が整合する。ホバーで下線を出さず文字色が変わる。
 - npm run buildが成功し、その後のnpm run previewで画像の参照切れや実行エラーがないことを確認する。
 - 書体等の原稿との差分と未確認事項を短く報告し、既存Draft PRを更新する。
 

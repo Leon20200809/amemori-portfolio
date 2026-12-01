@@ -12,8 +12,9 @@ Canvaを忠実にWeb化するための実装資料です。Astroの初期化とC
 - Workers Static Assetsを採用済みです。ルートの`wrangler.jsonc`は`name: amemori-portfolio`、`assets.directory: ./dist`。`main`へのpushから自動ビルド・デプロイまで確認済みです（確認コミット：`dcf22f2`）。
 - 公開基盤のURL：https://amemori-portfolio.kindlyhearted666.workers.dev/
 - **今回の実装は、表紙・共通レイアウト・PC左Sticky目次／SP上部の開閉目次・全10章の見出しとアンカーの骨格までです。** p03・p04・p07を含む各章の本文・作品配置は後続で扱います。
+- `8f04ce1`で表紙・目次・10章の骨格が実装され、司令官の確認中です。追加要件は**セクション単位のファイル分割・スクロールスパイ・目次ホバー時の文字色変更**です。詳細は主仕様書の「セクション単位のファイル分割」と目次仕様を参照してください。
 - LRは準備済みの`feat/cover-navigation`を継続し、既存のDraft PRを更新します。`main`への直接push、merge、公開は司令官の承認後です。
-- 素材の受け渡し先：[Google Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）は存在とリンク所持者のアクセス権を確認済みです。リポジトリへは未取込のため、LRが取得・配置し、受領表の`P01-A`を更新します。他章の素材は今回未点検です。
+- 素材の受け渡し先：[Google Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）は存在とリンク所持者のアクセス権を確認済みです。`8f04ce1`で`src/assets/works/cover.png`へ取り込み、受領表の`P01-A`を更新済みです。他章の素材は今回未点検です。
 
 ## 最初に読む順番
 
