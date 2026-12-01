@@ -1,5 +1,5 @@
 ﻿group_id,canva_page,web_section,group_name,source_observation,preferred_delivery,received_files,status,width_px,height_px,transparency,mapped_media_ids,crop_decision,alt_status,notes
-P01-A,1,top,表紙の夕景と兄弟,背景作品1点、独立した白文字2ブロック,文字を含まない完成画像1点,,未受領,,,受領後確認,,受領後に原稿と照合,画像確認後作成,縦横比と人物を保持。白い題字とコピーはHTML
+P01-A,1,top,表紙の夕景と兄弟,背景作品1点、独立した白文字2ブロック,文字を含まない完成画像1点,表紙.png,受領・配置済み,1054,1492,一部透過あり,,全画面を比率維持・切り抜きなし,alt設定済み,src/assets/works/cover.png。白い題字とコピーはHTML
 P03-A,3,about,プロフィール作品コラージュ,画像配置9回,コラージュ1点または個別作品,,未受領,,,受領後確認,,受領後に原稿と照合,画像確認後作成,説明文を焼き込まない。細部の見やすさで分割を判断
 P04-A,4,asakusa-book,絵本のメイン場面,主要場面,完成画像,,未受領,,,受領後確認,,受領後に原稿と照合,画像確認後作成,キャッチコピーが作品画像の一部か受領後確認
 P04-B,4,asakusa-book,絵本の場面例,場面4点,4点または場面群1点,,未受領,,,受領後確認,,受領後に原稿と照合,画像確認後作成,スマホで各場面を読める大きさにする

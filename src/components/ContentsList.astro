@@ -1,0 +1,20 @@
+---
+import type { Chapter } from "../data/portfolio";
+
+interface Props {
+  chapters: Chapter[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<ol class="p-contents__list" role="list">
+  {chapters.map(({ id, title, number }) => (
+    <li>
+      <a class="p-contents__link" href={`#${id}`}>
+        <span>{number}</span>
+        <span>{title}</span>
+      </a>
+    </li>
+  ))}
+</ol>

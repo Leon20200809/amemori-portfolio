@@ -1,17 +1,25 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Cover from "../components/sections/Cover.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import { chapters } from "../data/portfolio";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Amemori Portfolio</h1>
-		<p>公開予定地</p>
-	</body>
-</html>
+<BaseLayout title="あめもり Illustration Portfolio">
+  <main>
+    <Cover />
+    <div class="l-portfolio">
+      <TableOfContents />
+      <div class="l-portfolio__chapters">
+        {chapters.map(({ id, title, number }) => (
+          <section class="p-chapter" aria-labelledby={id}>
+            <h2 class="p-chapter__title" id={id} tabindex="-1">
+              <span>{number}</span>
+              <span>{title}</span>
+            </h2>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>
