@@ -2,28 +2,34 @@
 
 作成日：2026-11-30（日本時間）  
 更新日：2026-12-01（日本時間）  
-版：0.2 — 第1段階「表紙・共通レイアウト・目次・章の骨格」
+版：0.3 — 受領済み素材から章の本文を順次実装
 
 Canvaを忠実にWeb化するための実装資料です。Astroの初期化とCloudflareの公開基盤は準備済み。掲載画像は段階的に受け取り、確認できた素材から実装します。
+
+## 現在工程の優先資料
+
+**現在の作業範囲・順番・素材の対応状況は[実装キュー](implementation-queue.md)を最優先で参照してください。** 第1段階の「表紙・骨格のみ」という記述は当時の範囲であり、現在の章本文の実装を制限しません。原稿・技術構成・背景・10章の掲載順は維持します。
 
 ## 現在地と今回の範囲
 
 - Astro `^7.4.13`、Node要件 `>=22.23.4`、lockfileは既に設定済みです。既存構成を引き継ぎます。
 - Workers Static Assetsを採用済みです。ルートの`wrangler.jsonc`は`name: amemori-portfolio`、`assets.directory: ./dist`。`main`へのpushから自動ビルド・デプロイまで確認済みです（確認コミット：`dcf22f2`）。
 - 公開基盤のURL：https://amemori-portfolio.kindlyhearted666.workers.dev/
-- **今回の実装は、表紙・共通レイアウト・PC左Sticky目次／SP上部の開閉目次・全10章の見出しとアンカーの骨格までです。** p03・p04・p07を含む各章の本文・作品配置は後続で扱います。
-- `8f04ce1`で表紙・目次・10章の骨格が実装され、司令官の確認中です。追加要件は**セクション単位のファイル分割・スクロールスパイ・目次ホバー時の文字色変更**です。詳細は主仕様書の「セクション単位のファイル分割」と目次仕様を参照してください。
+- **司令官の順次実装指示に基づく、今回の着手順は、p03 ABOUT ME（9点）→p06 季節の挨拶（5点）→p09 ゲームイラスト（原稿に対応済みの3場面＋本文）です。** p09の原稿内2場面は未照合であり、別の到着1点で穴埋めしません。以後も届いた章を原稿と照合し、順次実装します。実装順をWeb上の章順に置き換えないでください。
+- `eacf7c4`で第1段階の表紙・共通レイアウト・目次・10章の骨格と、ファイル分割・スクロールスパイ・目次ホバー時の文字色変更まで実装済みです。`main`は`dcf22f2`のままで、PR #1は未マージです。
 - LRは準備済みの`feat/cover-navigation`を継続し、既存のDraft PRを更新します。`main`への直接push、merge、公開は司令官の承認後です。
-- 素材の受け渡し先：[Google Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）は存在とリンク所持者のアクセス権を確認済みです。`8f04ce1`で`src/assets/works/cover.png`へ取り込み、受領表の`P01-A`を更新済みです。他章の素材は今回未点検です。
+- 素材の受け渡し先：[Google Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）は存在とリンク所持者のアクセス権を確認済みです。`8f04ce1`で`src/assets/works/cover.png`へ取り込み、受領表の`P01-A`を更新済みです。他章の最新の対応状況は実装キューを参照してください。
+- 素材の正本はDriveです。司令官がCanva書き出し画像一式を破棄済みのため、Muse報告にある取得済み50点は現在の素材在庫に数えません。Canvaは原文・配置の参照に使います。Museは既存の素材到着監視を担当し、LRが照合済みのDrive原画で実装します。
 
 ## 最初に読む順番
 
-1. [主仕様書](amemori-implementation-brief.md)：第1段階の範囲、既存構成、原稿の対応、表示ルール、検証と提出方法。
-2. [採用済みの目次構成](navigation-proposal.md)：PC左Sticky目次とSP上部の開閉目次。
-3. [Canva監査](source/canva-audit.md)：必要な箇所の原稿構造、読み順、画像、文字とリンクの確認結果。
-4. [原稿の確認台帳](content-decisions.md)：原文の誤字・仮置き候補と未確定リンク。
-5. [画像受領表](asset-intake.csv)：作品のまとまりを28区分で整理。28ファイルの提出を意味しません。
-6. [Slack指示案](amemori-lr-slack-draft.md)：今回の開始指示。後続の章展開は別途指示します。
+1. [実装キュー](implementation-queue.md)：現在の承認済み範囲・順番・素材対応・残件。
+2. [主仕様書](amemori-implementation-brief.md)：原稿の対応、既存構成、表示ルール、第1段階の記録。
+3. [採用済みの目次構成](navigation-proposal.md)：PC左Sticky目次とSP上部の開閉目次。
+4. [Canva監査](source/canva-audit.md)：必要な箇所の原稿構造、読み順、画像、文字とリンクの確認結果。
+5. [原稿の確認台帳](content-decisions.md)：原文の誤字・仮置き候補と未確定リンク。
+6. [画像受領表](asset-intake.csv)：作品のまとまりを28区分で整理。28ファイルの提出を意味しません。
+7. [Slack指示案](amemori-lr-slack-draft.md)：第1段階の開始指示。現在の範囲は実装キューを優先します。
 
 ## 証拠と補助資料
 
@@ -39,7 +45,7 @@ Canvaを忠実にWeb化するための実装資料です。Astroの初期化とC
 
 ## 前提の優先順位
 
-ユーザーの最新指示が最優先です。今回の作業範囲は本READMEと主仕様書を基準にします。リポジトリにAGENTS.mdはありません。原文の文字列はCanvaとsource内の記録を参照し、必要な箇所を照合します。
+ユーザーの最新指示が最優先です。現在の作業範囲・順番・素材状況は実装キューを基準にし、本READMEと主仕様書は共通方針・原稿の参照に使います。リポジトリにAGENTS.mdはありません。原文の文字列はCanvaとsource内の記録を参照し、必要な箇所を照合します。
 
 縦長1ページ、Astroの静的生成、Workers Static Assets、PC左Sticky／SP開閉目次は採用済みです。各章の細かな段組みや画像配置は、後続で素材に合わせて調整します。
 
@@ -55,7 +61,7 @@ Canvaを忠実にWeb化するための実装資料です。Astroの初期化とC
 
 ## 完了範囲と後続作業
 
-原稿読取と実装資料の準備に加え、Astroの初期化、ローカルbuild・preview、GitHubへの反映、Cloudflareの自動配信確認まで完了しています。表紙・目次・章の骨格は今回の実装対象です。全章の本文・作品配置、正式公開に向けたSEO等の確認は後続とし、第1段階の提出条件に含めません。
+原稿読取、Astroと公開基盤の準備に加え、`eacf7c4`で第1段階の実装まで完了しています。現在は実装キューの順に章の本文・作品配置を追加します。全章の完成や正式公開に向けたSEO等の確認を、各章への着手条件にはしません。mainへの反映は司令官承認後です。
 
 sourceやresearchの参照資料は公開用distへコピーするものではありません。実装担当が参照する資料として扱ってください。
 
