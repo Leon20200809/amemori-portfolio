@@ -23,20 +23,20 @@ const cards = [
     <div class="p-greetings__gallery">
       {cards.map((card) => <Artwork {...card} sizes="(min-width: 75rem) 18rem, (min-width: 45rem) 30vw, 90vw" />)}
     </div>
-    <div class="p-chapter__panel">
+    <div class="p-chapter__panel p-chapter__panel--note">
       <h3>季節の挨拶テンプレート素材</h3>
       <p>季節のごあいさつや日常のメッセージに使える、縦型のイラストテンプレートを制作しています。写真や文字を組み合わせやすい余白を残し、やさしく季節感が伝わるデザインを心がけています。</p>
-      <dl class="p-chapter__facts">
-        <div><dt>作品名</dt><dd>季節の挨拶テンプレート素材</dd></div>
-        <div><dt>制作期間</dt><dd>2025年～現在</dd></div>
-        <div><dt>担当</dt><dd>イラスト／デザイン／テンプレート制作</dd></div>
-      </dl>
       <ul class="p-chapter__features">
         <li>季節のイラスト</li>
         <li>縦横対応可能</li>
         <li>写真・文字用の余白</li>
         <li>SNS・メッセージ用</li>
       </ul>
+      <dl class="p-chapter__facts">
+        <div><dt>作品名</dt><dd>季節の挨拶テンプレート素材</dd></div>
+        <div><dt>制作期間</dt><dd>2025年～現在</dd></div>
+        <div><dt>担当</dt><dd>イラスト／デザイン／テンプレート制作</dd></div>
+      </dl>
     </div>
   </div>
 </ChapterSection>
@@ -44,12 +44,14 @@ const cards = [
 <style>
   .p-greetings__gallery {
     display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(1.25rem, 2vw, 1.65rem);
     justify-items: center;
   }
 
   .p-greetings__gallery > :global(.c-artwork) {
-    max-inline-size: 25rem;
+    inline-size: min(100%, 25rem);
+    max-inline-size: max-content;
+    outline: 1px solid var(--color-rule);
   }
 
   @media (min-width: 45rem) {

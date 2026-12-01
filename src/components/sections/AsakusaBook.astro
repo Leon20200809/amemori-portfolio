@@ -17,10 +17,6 @@ const { chapter } = Astro.props;
 
 <ChapterSection chapter={chapter}>
   <div class="p-chapter__body">
-    <dl class="p-chapter__facts">
-      <div><dt>制作期間</dt><dd>2025年7月〜現在</dd></div>
-      <div><dt>作業範囲</dt><dd>ストーリー構成 / キャラクターデザイン / ページレイアウト / イラスト制作</dd></div>
-    </dl>
     <div class="p-chapter__prose">
       <p>見たことのない景色と、美味しいがいっぱいの旅へ。</p>
     </div>
@@ -58,11 +54,11 @@ const { chapter } = Astro.props;
       </div>
     </div>
     <div class="p-chapter__panels">
-      <div class="p-chapter__panel">
+      <div class="p-chapter__panel p-chapter__panel--note">
         <h3>作品について</h3>
         <p>「旅する浅草屋台」は、浅草を出発した兄弟が日本各地を旅しながら、地域の食や文化、人々との出会いを描く絵本プロジェクトです。このページで✓は、キャラクターや世界観、シーンの一部を ご紹介しています。</p>
       </div>
-      <div class="p-chapter__panel">
+      <div class="p-chapter__panel p-chapter__panel--note">
         <h3>★制作できること</h3>
         <ul>
           <li>絵本・物語イラスト</li>
@@ -74,5 +70,9 @@ const { chapter } = Astro.props;
         </ul>
       </div>
     </div>
+    <dl class="p-chapter__facts p-chapter__facts--credits">
+      <div><dt>制作期間</dt><dd>2025年7月〜現在</dd></div>
+      <div><dt>作業範囲</dt><dd>ストーリー構成 / キャラクターデザイン / ページレイアウト / イラスト制作</dd></div>
+    </dl>
   </div>
 </ChapterSection>
