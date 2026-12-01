@@ -197,6 +197,15 @@ body {
   border-block-end: 1px solid var(--color-rule);
 }
 
+/* 章の境界だけを広げ、表紙側とページ末尾の余白は保つ。 */
+.p-chapter:not(:first-child) {
+  padding-block-start: clamp(1.9rem, 5.2vw, 3.9rem);
+}
+
+.p-chapter:not(:last-child) {
+  padding-block-end: clamp(1.9rem, 5.2vw, 3.9rem);
+}
+
 /* 最終章にも、見出しを上部へ移動できる余地を残す。 */
 .p-chapter:last-child {
   min-block-size: calc(100svh - var(--toc-bar) - 2rem);
