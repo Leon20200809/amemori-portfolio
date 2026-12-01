@@ -1,0 +1,56 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import safe from "../../assets/works/game/safe.webp";
+import tower from "../../assets/works/game/clock-tower.webp";
+import sign from "../../assets/works/game/sign.webp";
+import light from "../../assets/works/game/school-light.webp";
+
+const { chapter } = Astro.props as { chapter: Chapter };
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <div class="p-chapter__prose">
+      <h3>オリジナル謎解きゲーム</h3>
+      <p>共同企画・キャラクター・背景イラスト</p>
+      <p>作業範囲: キャラクターデザイン / 背景イラスト/物語演出</p>
+    </div>
+    <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 60rem, 92vw" />
+    <div class="p-game__scenes">
+      <Artwork src={tower} alt="少年とフクロウと時計台" sizes="(min-width: 45rem) 40vw, 85vw" />
+      <Artwork src={sign} alt="案内板を指す手の接写" sizes="(min-width: 45rem) 40vw, 92vw" />
+      <Artwork src={light} alt="フクロウから学校へ伸びる光" sizes="(min-width: 45rem) 40vw, 92vw" />
+    </div>
+    <div class="p-chapter__panel">
+      <h3>作品について</h3>
+      <p>夜の学校を舞台に、フクロウの時計と魔法の鍵を手がかりに謎を解くオリジナルゲーム。物語性のあるキャラクターと、光と影を活かした 幻想的な背景を制作しました。</p>
+      <ul class="p-chapter__features">
+        <li>オリジナルキャラクター</li>
+        <li>背景/小物イラスト</li>
+        <li>物語に沿った場面演出</li>
+        <li>謎解きの世界観づくり</li>
+      </ul>
+    </div>
+  </div>
+</ChapterSection>
+
+<style>
+  .p-game__scenes {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: center;
+  }
+
+  .p-game__scenes > :global(.c-artwork):first-child {
+    max-inline-size: 25rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 45rem) {
+    .p-game__scenes {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+  }
+</style>

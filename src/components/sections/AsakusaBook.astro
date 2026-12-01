@@ -1,0 +1,78 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import cover from "../../assets/works/cover.png";
+import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
+import market from "../../assets/works/asakusa-book/market.webp";
+import kei from "../../assets/works/asakusa-book/kei.webp";
+import yu from "../../assets/works/asakusa-book/yu.webp";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <dl class="p-chapter__facts">
+      <div><dt>制作期間</dt><dd>2025年7月〜現在</dd></div>
+      <div><dt>作業範囲</dt><dd>ストーリー構成 / キャラクターデザイン / ページレイアウト / イラスト制作</dd></div>
+    </dl>
+    <div class="p-chapter__prose">
+      <p>見たことのない景色と、美味しいがいっぱいの旅へ。</p>
+    </div>
+    <div class="p-book__lead">
+      <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 54rem) 30rem, 90vw" />
+    </div>
+    <div class="p-chapter__prose">
+      <h3>ストーリー</h3>
+      <p>浅草の小さな屋台から始まった、アルマジロの兄とフェネックの弟の旅。</p>
+      <p>日本中、そして世界へーー屋台のグルメと出会いを通して、たくさんの人たちとつながっていく心あたたまる絵本です。</p>
+    </div>
+    <div class="p-chapter__gallery p-chapter__gallery--pair">
+      <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
+      <Artwork src={market} alt="お店の前で食事をする兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
+    </div>
+    <div class="p-chapter__prose">
+      <h3>キャラクター紹介</h3>
+    </div>
+    <div class="p-chapter__people">
+      <div class="p-chapter__person">
+        <Artwork src={kei} alt="青い服のアルマジロのケイ" sizes="(min-width: 45rem) 9rem, 30vw" />
+        <div class="p-chapter__prose">
+          <h4>アルマジロの兄：ケイ</h4>
+          <p>しっかり者で読書好き。屋台のアイデア担当。旅の計画を立てるのが得意。</p>
+          <p>好きなもの：本・地図・ラーメン</p>
+        </div>
+      </div>
+      <div class="p-chapter__person">
+        <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 45rem) 9rem, 30vw" />
+        <div class="p-chapter__prose">
+          <h4>フェネック弟：ユウ</h4>
+          <p>お調子者で料理好き。食いしん坊で好奇心旺盛。新しいものにすぐワクワクする。</p>
+          <p>好きなもの：オムライス・スイーツ・冒検</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel">
+        <h3>作品について</h3>
+        <p>「旅する浅草屋台」は、浅草を出発した兄弟が日本各地を旅しながら、地域の食や文化、人々との出会いを描く絵本プロジェクトです。このページで✓は、キャラクターや世界観、シーンの一部を ご紹介しています。</p>
+      </div>
+      <div class="p-chapter__panel">
+        <h3>★制作できること</h3>
+        <ul>
+          <li>絵本・物語イラスト</li>
+          <li>キャラクターデザイン</li>
+          <li>旅・観光系イラスト</li>
+          <li>食べ物イラスト</li>
+          <li>表紙・挿絵・ページレイアウト</li>
+          <li>SNS用イラストなど</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ChapterSection>

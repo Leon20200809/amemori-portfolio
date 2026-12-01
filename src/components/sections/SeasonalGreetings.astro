@@ -1,0 +1,63 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import winter from "../../assets/works/greetings/winter.webp";
+import newYear from "../../assets/works/greetings/new-year-photo.webp";
+import lateSummer from "../../assets/works/greetings/late-summer-photo.webp";
+import flowers from "../../assets/works/greetings/flowers.webp";
+import aquarium from "../../assets/works/greetings/aquarium.webp";
+
+const { chapter } = Astro.props as { chapter: Chapter };
+const cards = [
+  { src: winter, alt: "冬の挨拶テンプレート" },
+  { src: newYear, alt: "写真入りの2026年の年賀テンプレート" },
+  { src: lateSummer, alt: "写真入りの残暑見舞いテンプレート" },
+  { src: flowers, alt: "花と兄弟を描いた挨拶テンプレート" },
+  { src: aquarium, alt: "水族館の挨拶テンプレート" },
+];
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <div class="p-greetings__gallery">
+      {cards.map((card) => <Artwork {...card} sizes="(min-width: 75rem) 18rem, (min-width: 45rem) 30vw, 90vw" />)}
+    </div>
+    <div class="p-chapter__panel">
+      <h3>季節の挨拶テンプレート素材</h3>
+      <p>季節のごあいさつや日常のメッセージに使える、縦型のイラストテンプレートを制作しています。写真や文字を組み合わせやすい余白を残し、やさしく季節感が伝わるデザインを心がけています。</p>
+      <dl class="p-chapter__facts">
+        <div><dt>作品名</dt><dd>季節の挨拶テンプレート素材</dd></div>
+        <div><dt>制作期間</dt><dd>2025年～現在</dd></div>
+        <div><dt>担当</dt><dd>イラスト／デザイン／テンプレート制作</dd></div>
+      </dl>
+      <ul class="p-chapter__features">
+        <li>季節のイラスト</li>
+        <li>縦横対応可能</li>
+        <li>写真・文字用の余白</li>
+        <li>SNS・メッセージ用</li>
+      </ul>
+    </div>
+  </div>
+</ChapterSection>
+
+<style>
+  .p-greetings__gallery {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    justify-items: center;
+  }
+
+  .p-greetings__gallery > :global(.c-artwork) {
+    max-inline-size: 25rem;
+  }
+
+  @media (min-width: 45rem) {
+    .p-greetings__gallery {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .p-greetings__gallery > :global(.c-artwork) { grid-column: span 2; }
+    .p-greetings__gallery > :global(.c-artwork):nth-child(4) { grid-column: 2 / span 2; }
+  }
+</style>

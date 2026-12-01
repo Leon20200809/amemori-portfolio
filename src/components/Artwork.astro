@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+}
+
+const { src, alt, sizes } = Astro.props;
+const widths = [320, 560, 800, 1120].filter((width) => width < src.width);
+---
+
+<Image class="c-artwork" src={src} alt={alt} widths={[...widths, src.width]}
+  sizes={sizes} format="webp" quality={88} loading="lazy" decoding="async" />

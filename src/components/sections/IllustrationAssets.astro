@@ -1,0 +1,105 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import morning from "../../assets/works/illustrations/morning.webp";
+import writing from "../../assets/works/illustrations/writing.webp";
+import bread from "../../assets/works/illustrations/bread.webp";
+import turtleCook from "../../assets/works/illustrations/turtle-cook.webp";
+import panda from "../../assets/works/illustrations/panda.webp";
+import redCapPose from "../../assets/works/illustrations/red-cap-pose.webp";
+import redCapFront from "../../assets/works/illustrations/red-cap-front.webp";
+import plants from "../../assets/works/illustrations/plants.webp";
+import couple from "../../assets/works/illustrations/couple.webp";
+import family from "../../assets/works/illustrations/family.webp";
+import hello from "../../assets/works/illustrations/hello.webp";
+import fireworks from "../../assets/works/illustrations/fireworks.webp";
+import swimming from "../../assets/works/illustrations/swimming.webp";
+import festival from "../../assets/works/illustrations/festival.webp";
+import eveningStreet from "../../assets/works/illustrations/evening-street.webp";
+import cover from "../../assets/works/cover.png";
+import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
+import bench from "../../assets/works/illustrations/bench.webp";
+import bowlStall from "../../assets/works/illustrations/bowl-stall.webp";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <dl class="p-chapter__facts">
+      <div><dt>制作期間</dt><dd>2023年〜現在（継続中）</dd></div>
+      <div><dt>制作範囲</dt><dd>キャラクターデザイン／似顔絵／イラスト素材制作</dd></div>
+      <div><dt>使用ツール</dt><dd>Procreate／CLIP STUDIO PAINT／Canva</dd></div>
+    </dl>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>キャラクター・表情差分</h3>
+      <p>オリジナルキャラクターや、LINEスタンプなどの表情バリエーションです</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={morning} alt="目覚まし時計と布団の中のユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={bread} alt="パンを手にしたカピバラ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={turtleCook} alt="屋台で調理する亀のキャラクター" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={panda} alt="料理人の服を着たパンダ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>似顔絵・人物イラスト</h3>
+      <p>家族やご友人の似顔絵、キャラクターデザインなど、幅広く制作しています</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={redCapPose} alt="赤い帽子の人物のポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={redCapFront} alt="赤い帽子の人物の正面ポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={plants} alt="観葉植物に囲まれたふたり" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={couple} alt="肩を寄せ合うふたりの似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={family} alt="子どもと犬を囲む家族の似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>季節の素材・LINEスタンプ</h3>
+      <p>季節のイベントや日常使いできる、LINEスタンプ・アイコン素材です。</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={hello} alt="「こんにちは Hello!」と挨拶する兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={fireworks} alt="花火を背景にしたユウのアイコン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={swimming} alt="浮き輪に乗るユウのアイコン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={festival} alt="うちわを持つユウのアイコン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>絵本・背景イラスト</h3>
+      <p> 旅する浅草屋台の世界観を中心に、絵本やストーリーの1シーン、背景イラストを制作しています。</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={bench} alt="夕焼けの公園のベンチに座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={bowlStall} alt="大きなどんぶりの屋台と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel">
+        <h3>作品・素材について</h3>
+        <ul>
+          <li>オリジナル作品「旅する浅草屋台」</li>
+          <li>キャラクター・似顔絵・人物イラスト</li>
+          <li>LINEスタンプ・SNS用イラスト素材</li>
+          <li>絵本・挿絵・背景・小物素材</li>
+          <li>日常や物語を彩るイラストを制作</li>
+        </ul>
+      </div>
+      <div class="p-chapter__panel">
+        <h3>ご依頼・お問い合わせ</h3>
+        <p>イラスト制作のご相談・お見積もり</p>
+        <ul>
+          <li><a href="https://coconala.com/users/18892">ココナラ｜イラスト制作サービス</a></li>
+          <li><a href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">Instagram｜作品・制作過程の紹介</a></li>
+          <li><a href="https://coconala.com/contents_market/search?user_id=18892">ココナラコンテンツマーケット｜素材販売</a></li>
+        </ul>
+        <p>各サービスページよりお気軽にお問い合わせください</p>
+      </div>
+    </div>
+  </div>
+</ChapterSection>

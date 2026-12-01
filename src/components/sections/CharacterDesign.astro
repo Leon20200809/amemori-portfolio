@@ -1,0 +1,123 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import keiReading from "../../assets/works/characters/kei-reading.webp";
+import yu from "../../assets/works/asakusa-book/yu.webp";
+import hao from "../../assets/works/characters/hao.webp";
+import rio from "../../assets/works/characters/rio.webp";
+import liliLulu from "../../assets/works/characters/lili-lulu.webp";
+import safe from "../../assets/works/game/safe.webp";
+import sign from "../../assets/works/game/sign.webp";
+import school from "../../assets/works/characters/school.webp";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <dl class="p-chapter__facts">
+      <div><dt>作品</dt><dd>オリジナルキャラクター</dd></div>
+      <div><dt>制作期間</dt><dd>2025年〜現在</dd></div>
+      <div><dt>作業範囲</dt><dd>キャラクターデザイン／イラスト／キャラクター設定</dd></div>
+    </dl>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>願いの亀</h3>
+      <p>みんなの願いをのせて、ゆっくり歩く、やさしい亀の子。</p>
+      <dl class="p-chapter__facts">
+        <div><dt>性格</dt><dd>のんびり・やさしい・聞き上手</dd></div>
+        <div><dt>特徴</dt><dd>願いを受け取り、こうらが青く輝く</dd></div>
+        <div><dt>好き</dt><dd>きれいな景色・人の笑顔</dd></div>
+        <div><dt>役割</dt><dd>日常に小さな幸せを運ぶ</dd></div>
+        <div><dt>モチーフ</dt><dd>亀／願い／地域の自然</dd></div>
+      </dl>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>旅する浅草屋台</h3>
+      <p>主人公の兄弟といろんな国から集まった個性豊かな動物たち</p>
+      <h4>キャラクターラインナップ（抜粋）</h4>
+      <div class="p-chapter__people">
+        <div class="p-chapter__person">
+          <Artwork src={keiReading} alt="本を手にしたアルマジロのケイ" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <div class="p-chapter__prose">
+            <h5>ケイ</h5>
+            <p>アルマジロ/浅草</p>
+            <p>考えるのが好きなお兄ちゃん。慎重でやさしくて、少し心配性。</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <div class="p-chapter__prose">
+            <h5>ユウ</h5>
+            <p>フェネック/浅草</p>
+            <p>食べるのが大好きな弟。いたずら好きで好奇心いっぱい。</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <Artwork src={hao} alt="料理をするパンダのハオ" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <div class="p-chapter__prose">
+            <h5>ハオ</h5>
+            <p>パンダ／中国</p>
+            <p>元気で豪快な料理人。中華の味でみんなを笑顔にする。</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <Artwork src={rio} alt="パンを手にしたカピバラのリオ" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <div class="p-chapter__prose">
+            <h5>リオ</h5>
+            <p>カピバラ ／南米</p>
+            <p>のんびり屋でマイベース。旅が大好きで、みんなの癒し係</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <Artwork src={liliLulu} alt="いちご飴を手にするリリとルル" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <div class="p-chapter__prose">
+            <h5>リリ＆ルル</h5>
+            <p>ネズミ ／浅草</p>
+            <p>元気で明るいいちご飴好きの双子の姉妹。いつも一緒でどこでも仲良し。</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <div class="p-chapter__prose">
+            <h5>マサ</h5>
+            <p>ブルドッグ／浅草</p>
+            <p>豪快で明るい、揚げ物の達人。食べると元気が出る！</p>
+          </div>
+        </div>
+        <div class="p-chapter__person">
+          <div class="p-chapter__prose">
+            <h5>カイ</h5>
+            <p>ペンギン / 北極</p>
+            <p>真面目でクール。寿司作りが得意で旅の記録もつけている</p>
+          </div>
+        </div>
+      </div>
+      <h4>世界観・設定</h4>
+      <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>オリジナルゲーム用キャラクター</h3>
+      <p>物語の進行に合わせて、背景・キャラクター・謎解きの場面を1ページずつ制作しています。</p>
+      <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 53rem, 90vw" />
+      <div class="p-chapter__gallery p-chapter__gallery--pair">
+        <Artwork src={sign} alt="夜の学校で案内板の文字を指す手" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={school} alt="時計のある夜の校舎" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel">
+      <h3>キャラクターデザイン</h3>
+      <p>物語や地域の魅力が伝わるよう、キャラクターの性格や背景を考えながらデザインしています。表情・ポーズ・衣装・小物などを整理し、絵本やSNS、スタンプ、ゲームなど、それぞれの用途に展開できるキャラクター制作をしています。</p>
+      <ul>
+        <li>キャラクター設定</li>
+        <li>全身</li>
+        <li>衣装・小物</li>
+        <li>世界観に合わせたデザイン</li>
+        <li>絵本・SNS・スタンプ・ゲームへの展開</li>
+      </ul>
+    </div>
+  </div>
+</ChapterSection>

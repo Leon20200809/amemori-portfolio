@@ -2,7 +2,26 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Cover from "../components/sections/Cover.astro";
 import TableOfContents from "../components/TableOfContents.astro";
+import ChapterSection from "../components/ChapterSection.astro";
+import About from "../components/sections/About.astro";
+import SeasonalGreetings from "../components/sections/SeasonalGreetings.astro";
+import GameIllustrations from "../components/sections/GameIllustrations.astro";
+import AsakusaBook from "../components/sections/AsakusaBook.astro";
+import CharacterDesign from "../components/sections/CharacterDesign.astro";
+import RegionalIllustration from "../components/sections/RegionalIllustration.astro";
+import IllustrationAssets from "../components/sections/IllustrationAssets.astro";
+import SocialIllustration from "../components/sections/SocialIllustration.astro";
 import { chapters } from "../data/portfolio";
+const sections: Partial<Record<string, typeof ChapterSection>> = {
+  about: About,
+  greetings: SeasonalGreetings,
+  game: GameIllustrations,
+  "asakusa-book": AsakusaBook,
+  "characters": CharacterDesign,
+  "regional": RegionalIllustration,
+  "illustrations": IllustrationAssets,
+  "social": SocialIllustration,
+};
 ---
 
 <BaseLayout title="あめもり Illustration Portfolio">
@@ -11,14 +30,10 @@ import { chapters } from "../data/portfolio";
     <div class="l-portfolio">
       <TableOfContents />
       <div class="l-portfolio__chapters">
-        {chapters.map(({ id, title, number }) => (
-          <section class="p-chapter" aria-labelledby={id}>
-            <h2 class="p-chapter__title" id={id} tabindex="-1">
-              <span>{number}</span>
-              <span>{title}</span>
-            </h2>
-          </section>
-        ))}
+        {chapters.map((chapter) => {
+          const Section = sections[chapter.id] ?? ChapterSection;
+          return <Section chapter={chapter} />;
+        })}
       </div>
     </div>
   </main>

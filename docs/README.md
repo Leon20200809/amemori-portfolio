@@ -16,8 +16,8 @@ Canvaを忠実にWeb化するための実装資料です。Astroの初期化とC
 - Workers Static Assetsを採用済みです。ルートの`wrangler.jsonc`は`name: amemori-portfolio`、`assets.directory: ./dist`。`main`へのpushから自動ビルド・デプロイまで確認済みです（確認コミット：`dcf22f2`）。
 - 公開基盤のURL：https://amemori-portfolio.kindlyhearted666.workers.dev/
 - **司令官の順次実装指示に基づく、今回の着手順は、p03 ABOUT ME（9点）→p06 季節の挨拶（5点）→p09 ゲームイラスト（原稿に対応済みの3場面＋本文）です。** p09の原稿内2場面は未照合であり、別の到着1点で穴埋めしません。以後も届いた章を原稿と照合し、順次実装します。実装順をWeb上の章順に置き換えないでください。
-- `eacf7c4`で第1段階の表紙・共通レイアウト・目次・10章の骨格と、ファイル分割・スクロールスパイ・目次ホバー時の文字色変更まで実装済みです。`main`は`dcf22f2`のままで、PR #1は未マージです。
-- LRは準備済みの`feat/cover-navigation`を継続し、既存のDraft PRを更新します。`main`への直接push、merge、公開は司令官の承認後です。
+- `eacf7c4`で第1段階の表紙・共通レイアウト・目次・10章の骨格と、ファイル分割・スクロールスパイ・目次ホバー時の文字色変更まで実装済みです。表紙・ナビだけを `75ba7cd` で確定し、[PR #3](https://github.com/Leon20200809/amemori-portfolio/pull/3) で `main`（`90d39e5`）へマージ済みです。
+- 章本文は `feat/chapter-content`／[Draft PR #2](https://github.com/Leon20200809/amemori-portfolio/pull/2) で分離します。旧PR #1は閉じました。章本文の `main` へのマージ・公開は別途司令官の承認後です。
 - 素材の受け渡し先：[Google Driveフォルダ](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)。`page01_表紙`内の[表紙.png](https://drive.google.com/file/d/1o0KOvaBh15S8j5FZpbbADN2xPy5CfQZa/view)（2,522,664 bytes）は存在とリンク所持者のアクセス権を確認済みです。`8f04ce1`で`src/assets/works/cover.png`へ取り込み、受領表の`P01-A`を更新済みです。他章の最新の対応状況は実装キューを参照してください。
 - 素材の正本はDriveです。司令官がCanva書き出し画像一式を破棄済みのため、Muse報告にある取得済み50点は現在の素材在庫に数えません。Canvaは原文・配置の参照に使います。Museは既存の素材到着監視を担当し、LRが照合済みのDrive原画で実装します。
 
@@ -61,7 +61,7 @@ Canvaを忠実にWeb化するための実装資料です。Astroの初期化とC
 
 ## 完了範囲と後続作業
 
-原稿読取、Astroと公開基盤の準備に加え、`eacf7c4`で第1段階の実装まで完了しています。現在は実装キューの順に章の本文・作品配置を追加します。全章の完成や正式公開に向けたSEO等の確認を、各章への着手条件にはしません。mainへの反映は司令官承認後です。
+原稿読取、Astroと公開基盤の準備に加え、`eacf7c4`で第1段階の実装まで完了しています。現在は実装キューの順に章の本文・作品配置を追加します。全章の完成や正式公開に向けたSEO等の確認を、各章への着手条件にはしません。章本文のmainへの反映は司令官承認後です。
 
 sourceやresearchの参照資料は公開用distへコピーするものではありません。実装担当が参照する資料として扱ってください。
 

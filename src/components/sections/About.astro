@@ -1,0 +1,103 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import mapBoy from "../../assets/works/about/map-boy.webp";
+import drinks from "../../assets/works/about/drinks.webp";
+import turtle from "../../assets/works/about/blue-turtle-landscape.webp";
+import green from "../../assets/works/about/green-outfit.webp";
+import blue from "../../assets/works/about/blue-outfit.webp";
+import red from "../../assets/works/about/red-outfit.webp";
+import coaster from "../../assets/works/about/roller-coaster.webp";
+import orange from "../../assets/works/about/orange-outfit.webp";
+import stickers from "../../assets/works/about/stickers.webp";
+
+const { chapter } = Astro.props as { chapter: Chapter };
+const trio = [
+  { src: green, alt: "緑の服のキャラクター" },
+  { src: blue, alt: "青い服のキャラクター" },
+  { src: red, alt: "赤茶色の服のキャラクター" },
+];
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <div class="p-chapter__prose">
+      <p>フェネックのユウや動物キャラクターを中心に、絵本風のやさしい世界を描いています。<br />LINEスタンプや絵文字も制作しながら、「旅する浅草屋台」シリーズを通して日常に小さな物語を届けています。</p>
+      <p>Instagram : @yatai.project</p>
+    </div>
+
+    <div class="p-about__collage">
+      <div class="p-about__row p-about__row--top">
+        <Artwork src={mapBoy} alt="地図を持つ少年" sizes="(min-width: 45rem) 32vw, 92vw" />
+        <Artwork src={drinks} alt="飲み物を持つ兄弟" sizes="(min-width: 45rem) 23vw, 92vw" />
+        <Artwork src={turtle} alt="青い亀と地域の風景" sizes="(min-width: 45rem) 32vw, 92vw" />
+      </div>
+      <div class="p-about__row p-about__row--middle">
+        <div class="p-about__trio">
+          {trio.map((art) => <Artwork {...art} sizes="(min-width: 45rem) 17vw, 30vw" />)}
+        </div>
+        <Artwork src={coaster} alt="ジェットコースターに乗る兄弟" sizes="(min-width: 45rem) 30vw, 84vw" />
+      </div>
+      <div class="p-about__row p-about__row--bottom">
+        <Artwork src={orange} alt="袋を引くオレンジの服のキャラクター" sizes="(min-width: 45rem) 27vw, 45vw" />
+        <Artwork src={stickers} alt="スタンプのデザイン一覧" sizes="(min-width: 45rem) 34vw, 50vw" />
+      </div>
+    </div>
+
+    <div class="p-about__notes">
+      <div class="p-chapter__panel">
+        <h3>イラストについて</h3>
+        <p>やさしい色合いと、親しみやすいキャラクターを大切に、絵本のようなあたたかい世界を描いています。動物キャラクターや似顔絵を中心に、物語のあるイラスト、LINEスタンプ、SNS用イラストなどを制作しています。</p>
+      </div>
+      <div class="p-chapter__panel">
+        <h3>制作できること</h3>
+        <ul>
+          <li>キャラクターデザイン</li>
+          <li>絵本・物語イラスト</li>
+          <li>LINEスタンプ・絵文字</li>
+          <li>SNS用イラスト</li>
+          <li>似顔絵イラスト</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ChapterSection>
+
+<style>
+  .p-about__collage,
+  .p-about__row,
+  .p-about__trio,
+  .p-about__notes {
+    display: grid;
+    gap: clamp(0.6rem, 2vw, 1.25rem);
+    align-items: center;
+  }
+
+  .p-about__row--bottom {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .p-about__trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .p-about__notes {
+    align-items: stretch;
+  }
+
+  @media (min-width: 45rem) {
+    .p-about__row--top {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    }
+
+    .p-about__row--middle {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    }
+
+    .p-about__notes {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+</style>
