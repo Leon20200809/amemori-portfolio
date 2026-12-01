@@ -1,0 +1,95 @@
+---
+import ContentsList from "./ContentsList.astro";
+import { chapters } from "../data/portfolio";
+---
+
+<nav class="p-contents" id="contents" aria-label="目次">
+  <details class="p-contents__menu">
+    <summary class="p-contents__toggle">目次</summary>
+    <ContentsList chapters={chapters} />
+  </details>
+  <div class="p-contents__rail">
+    <p class="p-contents__heading">目次</p>
+    <ContentsList chapters={chapters} />
+  </div>
+</nav>
+
+<script>
+  const contents = document.getElementById("contents");
+  const menu = contents?.querySelector<HTMLDetailsElement>(".p-contents__menu");
+  const toggle = menu?.querySelector("summary");
+
+  if (menu && toggle) {
+    menu.dataset.enhanced = "";
+
+    // 通常のアンカー移動を使い、スマホで選んだときだけ一覧を閉じる。
+    menu.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element) || !toggle.getClientRects().length) return;
+
+      const link = event.target.closest<HTMLAnchorElement>("a[href^='#']");
+      const heading = link && document.getElementById(link.hash.slice(1));
+      if (!heading) return;
+
+      menu.open = false;
+      requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+    });
+
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.open || !toggle.getClientRects().length) return;
+      menu.open = false;
+      toggle.focus();
+    });
+  }
+
+  if (contents) {
+    const links = Array.from(contents.querySelectorAll<HTMLAnchorElement>(".p-contents__link"));
+    const headings = Array.from(
+      document.querySelectorAll<HTMLElement>(".p-chapter__title[id]"),
+    );
+    let current = "";
+    let scheduled = false;
+
+    // アンカーの着地位置を基準にする。表紙ではどの章も選ばない。
+    const updateCurrent = () => {
+      scheduled = false;
+      const first = headings[0];
+      if (!first) return;
+      const offset = parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0;
+      let next = "";
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > offset + 1) break;
+        next = "#" + heading.id;
+      }
+
+      // 末尾で着地位置までスクロールできなくても、見えている最終章を選ぶ。
+      const last = headings[headings.length - 1];
+      if (
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1 &&
+        last.getBoundingClientRect().top < window.innerHeight
+      ) {
+        next = "#" + last.id;
+      }
+
+      if (next === current) return;
+      current = next;
+      for (const link of links) {
+        if (link.hash === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(updateCurrent);
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("pageshow", scheduleUpdate);
+    scheduleUpdate();
+  }
+</script>

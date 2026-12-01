@@ -1,107 +1,25 @@
 ---
-import { Image } from "astro:assets";
-import ContentsList from "../components/ContentsList.astro";
-import cover from "../assets/works/cover.png";
-import "../styles/portfolio.css";
-
-const chapters = [
-  { id: "about", title: "ABOUT ME" },
-  { id: "asakusa-book", title: "絵本~旅する浅草屋台~" },
-  { id: "line", title: "LINEスタンプ・絵文字" },
-  { id: "greetings", title: "季節の挨拶テンプレート素材" },
-  { id: "characters", title: "キャラクターデザイン" },
-  { id: "regional", title: "地域の魅力を伝えるイラスト提案" },
-  { id: "game", title: "ゲームイラスト" },
-  { id: "illustrations", title: "イラスト素材" },
-  { id: "social", title: "SNS用イラスト" },
-  { id: "discord", title: "Discord絵文字無料配布" },
-].map((chapter, index) => ({
-  ...chapter,
-  number: String(index + 1).padStart(2, "0") + ".",
-}));
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Cover from "../components/sections/Cover.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import { chapters } from "../data/portfolio";
 ---
 
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>あめもり Illustration Portfolio</title>
-  </head>
-  <body>
-    <main>
-      <header class="p-cover" id="top">
-        <Image
-          class="p-cover__art"
-          src={cover}
-          alt="車内から夕焼けを眺めるふたりのイラスト"
-          widths={[400, 800, 1054]}
-          sizes="(min-width: 38rem) 38rem, 100vw"
-          format="webp"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div class="p-cover__copy">
-          <h1 class="p-cover__title">
-            <span>あめもり</span>
-            <span class="p-cover__english" lang="en">Illustration</span>
-            <span class="p-cover__english" lang="en">Portfolio</span>
-          </h1>
-          <p class="p-cover__lead">やさしいイラストと<br />小さな物語を描いています。</p>
-        </div>
-      </header>
-
-      <div class="l-portfolio">
-        <nav class="p-contents" id="contents" aria-label="目次">
-          <details class="p-contents__menu">
-            <summary class="p-contents__toggle">目次</summary>
-            <ContentsList chapters={chapters} />
-          </details>
-          <div class="p-contents__rail">
-            <p class="p-contents__heading">目次</p>
-            <ContentsList chapters={chapters} />
-          </div>
-        </nav>
-
-        <div class="l-portfolio__chapters">
-          {chapters.map(({ id, title, number }) => (
-            <section class="p-chapter" aria-labelledby={id}>
-              <h2 class="p-chapter__title" id={id} tabindex="-1">
-                <span>{number}</span>
-                <span>{title}</span>
-              </h2>
-            </section>
-          ))}
-        </div>
+<BaseLayout title="あめもり Illustration Portfolio">
+  <main>
+    <Cover />
+    <div class="l-portfolio">
+      <TableOfContents />
+      <div class="l-portfolio__chapters">
+        {chapters.map(({ id, title, number }) => (
+          <section class="p-chapter" aria-labelledby={id}>
+            <h2 class="p-chapter__title" id={id} tabindex="-1">
+              <span>{number}</span>
+              <span>{title}</span>
+            </h2>
+          </section>
+        ))}
       </div>
-    </main>
-  </body>
-</html>
-
-<script>
-  const menu = document.querySelector<HTMLDetailsElement>(".p-contents__menu");
-  const toggle = menu?.querySelector("summary");
-
-  if (menu && toggle) {
-    menu.dataset.enhanced = "";
-
-    // 通常のアンカー移動を使い、スマホで選んだときだけ一覧を閉じる。
-    menu.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (!(event.target instanceof Element) || !toggle.getClientRects().length) return;
-
-      const link = event.target.closest<HTMLAnchorElement>("a[href^='#']");
-      const heading = link && document.getElementById(link.hash.slice(1));
-      if (!heading) return;
-
-      menu.open = false;
-      requestAnimationFrame(() => heading.focus({ preventScroll: true }));
-    });
-
-    menu.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !menu.open || !toggle.getClientRects().length) return;
-      menu.open = false;
-      toggle.focus();
-    });
-  }
-</script>
+    </div>
+  </main>
+</BaseLayout>

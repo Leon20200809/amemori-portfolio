@@ -148,15 +148,33 @@ body {
   text-decoration: none;
 }
 
-.p-contents__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .p-contents__link span:first-child,
 .p-chapter__title span:first-child {
   color: var(--color-quiet);
   font-variant-numeric: tabular-nums;
+}
+
+.p-contents__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.p-contents__link[aria-current="location"] {
+  color: var(--color-focus);
+  font-weight: 700;
+}
+
+.p-contents__link[aria-current="location"] span:first-child {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .p-contents__link:hover {
+    color: var(--color-focus);
+  }
+
+  .p-contents__link:hover span:first-child {
+    color: inherit;
+  }
 }
 
 .l-portfolio__chapters {

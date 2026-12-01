@@ -1,6 +1,8 @@
 ---
+import type { Chapter } from "../data/portfolio";
+
 interface Props {
-  chapters: { id: string; title: string; number: string }[];
+  chapters: Chapter[];
 }
 
 const { chapters } = Astro.props;

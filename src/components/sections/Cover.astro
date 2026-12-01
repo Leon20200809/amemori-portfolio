@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import cover from "../../assets/works/cover.png";
+---
+
+<header class="p-cover" id="top">
+  <Image
+    class="p-cover__art"
+    src={cover}
+    alt="車内から夕焼けを眺めるふたりのイラスト"
+    widths={[400, 800, 1054]}
+    sizes="(min-width: 38rem) 38rem, 100vw"
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="p-cover__copy">
+    <h1 class="p-cover__title">
+      <span>あめもり</span>
+      <span class="p-cover__english" lang="en">Illustration</span>
+      <span class="p-cover__english" lang="en">Portfolio</span>
+    </h1>
+    <p class="p-cover__lead">やさしいイラストと<br />小さな物語を描いています。</p>
+  </div>
+</header>
