@@ -1,0 +1,66 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import prayerTurtle from "../../assets/works/regional/prayer-turtle.webp";
+import islandShell from "../../assets/works/regional/island-shell.webp";
+import island from "../../assets/works/regional/island.webp";
+import blueTurtleLandscape from "../../assets/works/about/blue-turtle-landscape.webp";
+import emaShore from "../../assets/works/regional/ema-shore.webp";
+import emaAqua from "../../assets/works/regional/ema-aqua.webp";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <dl class="p-chapter__facts">
+      <div><dt>制作期間</dt><dd>2026年8月（2日間）</dd></div>
+      <div><dt>作業範囲</dt><dd>キャラクターデザイン／設定構築／イラスト制作</dd></div>
+      <div><dt>制作環境</dt><dd>iPad（デジタルイラスト環境）</dd></div>
+    </dl>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel p-chapter__panel--blue">
+        <h3>祈りの亀</h3>
+        <p>コンペ応募作品｜太平洋に浮かぶ港町をモチーフにしたキャラクター提案。小さな島を囲む海や地域の文化、人々の願いをモチーフに、海と人をつなぐ「願いの旅をする亀」としてデザインしました。</p>
+        <Artwork src={prayerTurtle} alt="島を背負い、波の間にいる祈りの亀" sizes="(min-width: 75rem) 25rem, 86vw" />
+      </div>
+      <div class="p-chapter__panel p-chapter__panel--blue">
+        <h3>キャラクターの見どころ</h3>
+        <dl class="p-chapter__points">
+          <div><dt>甲羅</dt><dd>海辺の神社のマークをモチーフにした模様。</dd></div>
+          <div><dt>海との関わり</dt><dd>島の周辺では服を着ず、海を自由に移動。</dd></div>
+          <div><dt>色の変化</dt><dd>海を越える旅では、甲羅の色が変化。</dd></div>
+          <div><dt>願いを運ぶ</dt><dd>神社の絵馬のひもを結び、願いを運ぶ旅へ。</dd></div>
+          <div><dt>地域とのつながり</dt><dd>海の記憶や人々の願いを受け取り、未来へ届ける。</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel p-chapter__panel--blue">
+        <h3>キャラクターデザイン</h3>
+        <Artwork src={islandShell} alt="島を背負った亀の全身デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+      <div class="p-chapter__panel p-chapter__panel--blue">
+        <h3>島の風景イメージ</h3>
+        <Artwork src={island} alt="海に囲まれた島の風景" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--blue">
+      <h3>神社の絵馬デザインへの展開</h3>
+      <div class="p-chapter__gallery">
+        <Artwork src={blueTurtleLandscape} alt="青い亀と島の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={emaShore} alt="島の建物の前を泳ぐ亀の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={emaAqua} alt="水色の絵馬に描かれた泳ぐ亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel">
+      <p>地域の魅力を伝えるために、伝統と自然、そして人々の願いをテーマにしたキャラクターと風景イラストを制作しました。</p>
+      <p>観光活性化と地域愛の醸成を目的とし、祈りの亀が海を超えて希望を運ぶ姿を通して、地域の温かさと未来への想いを表現しています。</p>
+    </div>
+  </div>
+</ChapterSection>

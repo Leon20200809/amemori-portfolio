@@ -1,0 +1,75 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import cover from "../../assets/works/cover.png";
+import eveningStreet from "../../assets/works/illustrations/evening-street.webp";
+import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
+import hello from "../../assets/works/illustrations/hello.webp";
+import frame from "../../assets/works/social/frame.webp";
+import backpack from "../../assets/works/social/backpack.webp";
+import writing from "../../assets/works/illustrations/writing.webp";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <dl class="p-chapter__facts">
+      <div><dt>サイト</dt><dd><a href="https://coconala.com/users/18892">https://coconala.com/users/18892</a></dd></div>
+      <div><dt>制作期間</dt><dd>2023年1月~現在(継続中)</dd></div>
+      <div><dt>作業範囲</dt><dd>SNS用イラスト/サムネイル制作</dd></div>
+    </dl>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>Instagram投稿画像・カルーセル</h3>
+      <p>作品紹介や告知など、さまざまなテーマで制作しています。</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>LINEスタンプ・アイコン</h3>
+      <p>日常で使えるスタンプや、SNSアイコンも制作しています。</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={hello} alt="「こんにちは Hello!」と挨拶する兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>その他・装飾素材</h3>
+      <p>SNSを彩る素材や、背景・フレーム素材なども制作しています。</p>
+      <div class="p-chapter__gallery">
+        <Artwork src={frame} alt="白い案内枠を持つユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={backpack} alt="リュックを背負って歩くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+    </div>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel">
+        <h3>SNS用素材について</h3>
+        <ul>
+          <li>キャラクターを活かした投稿画像・バナー</li>
+          <li>LINEスタンプ・アイコン</li>
+          <li>季節のイベントやキャンペーン素材</li>
+          <li>YouTube・ココナラなどのサムネイル</li>
+          <li>統一感のある世界観でのデザイン展開</li>
+        </ul>
+      </div>
+      <div class="p-chapter__panel">
+        <h3>ご依頼・お問い合わせ</h3>
+        <p>SNS用イラスト制作のご相談・お見積もり</p>
+        <ul>
+          <li><a href="https://coconala.com/users/18892">ココナラ｜イラスト制作サービス</a></li>
+          <li><a href="https://www.instagram.com/yatai.project?exln=ZmJrNHY2czhvb2F1&amp;utm_source=qr">Instagram｜作品・制作の紹介</a></li>
+          <li><a href="https://coconala.com/contents_market/search?user_id=18892">ココナラコンテンツマーケット｜素材販売</a></li>
+        </ul>
+        <p>サービスページよりお気軽にお問い合わせください</p>
+      </div>
+    </div>
+  </div>
+</ChapterSection>

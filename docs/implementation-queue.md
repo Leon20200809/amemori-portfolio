@@ -1,9 +1,16 @@
 # 章本文の順次実装指示
 
 更新日：2026-12-01（日本時間）  
-対象：`feat/cover-navigation`／[Draft PR #1](https://github.com/Leon20200809/amemori-portfolio/pull/1)
+対象：`feat/chapter-content`／[Draft PR #2](https://github.com/Leon20200809/amemori-portfolio/pull/2)
 
 **現在の作業範囲は本書を優先する。司令官の「報告書と現状を確認し順次実装」の指示により、第1段階の表紙・目次・骨格から、受領素材を使う章本文の実装へ進む。** 旧資料の「今回は表紙と骨格のみ」「本文は後続」は、第1段階の記録として扱う。主仕様書の原文・見た目・技術・ナビゲーションの基準は引き続き有効。
+
+## 章本文ブランチへの切替と照合結果
+
+- 表紙・ナビは `75ba7cd` 固定で、[PR #3](https://github.com/Leon20200809/amemori-portfolio/pull/3) を `main`（`90d39e5`）へマージ済み。旧PR #1はクローズ。章本文は `feat/chapter-content`（Draft PR #2）だけで継続し、公開は別決裁。
+- Cloudflare Workersの自動ビルドはmainのみとする方針。非本番のPreview BuildsはOFFを確認するまで、章本文の追加pushを見合わせる。
+- p09の案内板は、p07フォルダの `IMG_0376.PNG` が原稿の同場面と一致。p07とp09で再利用する。p09の学校新聞は引き続き未照合。
+- 各章の採用素材と残件は [受領表](asset-intake.csv) を参照。以下の章別指示・Drive在庫は着手時点の記録。
 
 ## 1. 今すぐ進める順番
 
@@ -17,7 +24,7 @@ LRは既存ブランチとPRを更新する。章ごとの実装・検証結果�
 
 ## 2. 現在地・担当・素材の正本
 
-- `eacf7c4`までに、表紙、共通レイアウト、目次、10章の骨格、セクション分割、スクロールスパイ、ホバー時の文字色変更を実装済み。章本文はこれから追加する。build・preview・各幅の動作確認はLRの前回報告による。
+- 第1段階の実装に続き、p03・p06・p09は `40e2fd0` で追加。p04・p07・p08・p10・p11の照合済み部分もローカルで実装・検証済み。LINE・Discordは見出しとアンカーを維持。残りの対応は受領表に記録。
 - **素材の正本は、作成者が[受け渡しDrive](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)へ置いた原画。実装素材はここから取得する。** 司令官がCanva書き出し画像一式を破棄済みと確認したため、Muse報告の取得済み50点は過去の取得記録として扱い、現在の素材在庫に数えない。Canvaは原文と配置の参照元に使い、破棄済みの書き出し画像を実装用に取り直さない。
 - 原文と配置の参照：[Canva原稿](https://www.canva.com/design/DAHTLUGiWfc/y8tjfcESQrlc_QxMB-5p3w/edit)、[原文記録](source/canva-original-text.md)、[Canva監査](source/canva-audit.md)。原文中の既知の確認候補は[content-decisions.md](content-decisions.md)へ集約してある。
 - Museは素材の到着監視と第三者レビュー、参謀は素材照合と指示整理、LRは実装と検証、司令官は見た目と公開の判断を担当する。Museの到着監視は稼働済みのため、重複する監視は追加しない。

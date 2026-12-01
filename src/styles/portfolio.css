@@ -317,3 +317,89 @@ body {
   gap: 0.45rem 1.15rem;
   margin-block-start: 1rem;
 }
+
+.p-chapter__panel--warm {
+  background: #f6f0e3;
+}
+
+.p-chapter__panel--blue {
+  background: #edf5fa;
+}
+
+.p-chapter__panel--blue h3 {
+  color: var(--color-focus);
+}
+
+.p-chapter__gallery,
+.p-chapter__panels,
+.p-chapter__people {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  align-items: start;
+}
+
+.p-chapter__gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.p-chapter__gallery--pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.p-chapter__gallery .c-artwork {
+  max-inline-size: max-content;
+  margin-inline: auto;
+}
+
+.p-book__lead {
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+.p-chapter__person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.p-chapter__person .c-artwork {
+  inline-size: clamp(5rem, 28%, 9rem);
+}
+
+.p-chapter__person .p-chapter__prose {
+  flex: 1 1 11rem;
+}
+
+.p-chapter__person :is(h4, h5) {
+  margin-block: 0;
+  font-size: 1rem;
+}
+
+.p-chapter__points dt {
+  color: var(--color-focus);
+  font-weight: 700;
+}
+
+.p-chapter__points dd {
+  margin: 0 0 0.9rem;
+}
+
+.p-chapter__body a {
+  color: var(--color-focus);
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.16em;
+}
+
+@media (min-width: 45rem) {
+  .p-chapter__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .p-chapter__gallery--pair,
+  .p-chapter__panels,
+  .p-chapter__people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

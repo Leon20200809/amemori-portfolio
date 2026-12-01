@@ -4,6 +4,7 @@ import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
 import safe from "../../assets/works/game/safe.webp";
 import tower from "../../assets/works/game/clock-tower.webp";
+import sign from "../../assets/works/game/sign.webp";
 import light from "../../assets/works/game/school-light.webp";
 
 const { chapter } = Astro.props as { chapter: Chapter };
@@ -19,6 +20,7 @@ const { chapter } = Astro.props as { chapter: Chapter };
     <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 60rem, 92vw" />
     <div class="p-game__scenes">
       <Artwork src={tower} alt="少年とフクロウと時計台" sizes="(min-width: 45rem) 40vw, 85vw" />
+      <Artwork src={sign} alt="案内板を指す手の接写" sizes="(min-width: 45rem) 40vw, 92vw" />
       <Artwork src={light} alt="フクロウから学校へ伸びる光" sizes="(min-width: 45rem) 40vw, 92vw" />
     </div>
     <div class="p-chapter__panel">
