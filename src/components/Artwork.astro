@@ -5,11 +5,13 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   sizes: string;
+  limitToSource?: boolean;
 }
 
-const { src, alt, sizes } = Astro.props;
+const { src, alt, sizes, limitToSource = false } = Astro.props;
 const widths = [320, 560, 800, 1120].filter((width) => width < src.width);
 ---
 
 <Image class="c-artwork" src={src} alt={alt} widths={[...widths, src.width]}
+  style={limitToSource ? `max-inline-size: ${src.width}px` : undefined}
   sizes={sizes} format="webp" quality={88} loading="lazy" decoding="async" />

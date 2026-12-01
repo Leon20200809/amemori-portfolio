@@ -20,12 +20,7 @@ const { chapter } = Astro.props;
 
 <ChapterSection chapter={chapter}>
   <div class="p-chapter__body">
-    <dl class="p-chapter__facts">
-      <div><dt>作品</dt><dd>オリジナルキャラクター</dd></div>
-      <div><dt>制作期間</dt><dd>2025年〜現在</dd></div>
-      <div><dt>作業範囲</dt><dd>キャラクターデザイン／イラスト／キャラクター設定</dd></div>
-    </dl>
-    <div class="p-chapter__panel p-chapter__panel--warm">
+    <div class="p-chapter__panel p-chapter__panel--note">
       <h3>願いの亀</h3>
       <p>みんなの願いをのせて、ゆっくり歩く、やさしい亀の子。</p>
       <dl class="p-chapter__facts">
@@ -101,14 +96,14 @@ const { chapter } = Astro.props;
     </div>
     <div class="p-chapter__panel p-chapter__panel--warm">
       <h3>オリジナルゲーム用キャラクター</h3>
-      <p>物語の進行に合わせて、背景・キャラクター・謎解きの場面を1ページずつ制作しています。</p>
       <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 53rem, 90vw" />
       <div class="p-chapter__gallery p-chapter__gallery--pair">
         <Artwork src={sign} alt="夜の学校で案内板の文字を指す手" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={school} alt="時計のある夜の校舎" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
+      <p>物語の進行に合わせて、背景・キャラクター・謎解きの場面を1ページずつ制作しています。</p>
     </div>
-    <div class="p-chapter__panel">
+    <div class="p-chapter__panel p-chapter__panel--note">
       <h3>キャラクターデザイン</h3>
       <p>物語や地域の魅力が伝わるよう、キャラクターの性格や背景を考えながらデザインしています。表情・ポーズ・衣装・小物などを整理し、絵本やSNS、スタンプ、ゲームなど、それぞれの用途に展開できるキャラクター制作をしています。</p>
       <ul>
@@ -119,5 +114,10 @@ const { chapter } = Astro.props;
         <li>絵本・SNS・スタンプ・ゲームへの展開</li>
       </ul>
     </div>
+    <dl class="p-chapter__facts p-chapter__facts--credits">
+      <div><dt>作品</dt><dd>オリジナルキャラクター</dd></div>
+      <div><dt>制作期間</dt><dd>2025年〜現在</dd></div>
+      <div><dt>作業範囲</dt><dd>キャラクターデザイン／イラスト／キャラクター設定</dd></div>
+    </dl>
   </div>
 </ChapterSection>
