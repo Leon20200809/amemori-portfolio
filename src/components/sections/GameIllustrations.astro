@@ -17,16 +17,35 @@ const { chapter } = Astro.props as { chapter: Chapter };
       <p>共同企画・キャラクター・背景イラスト</p>
     </div>
     <div class="p-game__lead">
-      <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 60rem, 92vw" />
+      <Artwork
+        src={safe}
+        alt="金庫を開く少年"
+        sizes="(min-width: 75rem) 60rem, 92vw"
+      />
     </div>
     <div class="p-game__scenes">
-      <Artwork src={tower} alt="少年とフクロウと時計台" sizes="(min-width: 45rem) 40vw, 85vw" />
-      <Artwork src={sign} alt="案内板を指す手の接写" sizes="(min-width: 45rem) 40vw, 92vw" />
-      <Artwork src={light} alt="フクロウから学校へ伸びる光" sizes="(min-width: 45rem) 40vw, 92vw" />
+      <Artwork
+        src={tower}
+        alt="少年とフクロウと時計台"
+        sizes="(min-width: 45rem) 40vw, 85vw"
+      />
+      <Artwork
+        src={sign}
+        alt="案内板を指す手の接写"
+        sizes="(min-width: 45rem) 40vw, 92vw"
+      />
+      <Artwork
+        src={light}
+        alt="フクロウから学校へ伸びる光"
+        sizes="(min-width: 45rem) 40vw, 92vw"
+      />
     </div>
     <div class="p-chapter__panel p-chapter__panel--note">
       <h3>作品について</h3>
-      <p>夜の学校を舞台に、フクロウの時計と魔法の鍵を手がかりに謎を解くオリジナルゲーム。物語性のあるキャラクターと、光と影を活かした 幻想的な背景を制作しました。</p>
+      <p>
+        夜の学校を舞台に、フクロウの時計と魔法の鍵を手がかりに謎を解くオリジナルゲーム。物語性のあるキャラクターと、光と影を活かした
+        幻想的な背景を制作しました。
+      </p>
       <ul class="p-chapter__features">
         <li>オリジナルキャラクター</li>
         <li>背景/小物イラスト</li>
@@ -53,6 +72,12 @@ const { chapter } = Astro.props as { chapter: Chapter };
   .p-game__scenes > :global(.c-artwork):first-child {
     max-inline-size: 25rem;
     margin-inline: auto;
+  }
+
+  .p-chapter__panel .p-chapter__features {
+    display: grid;
+    gap: 0.4rem;
+    padding-inline-start: 1.25rem;
   }
 
   @media (min-width: 45rem) {
