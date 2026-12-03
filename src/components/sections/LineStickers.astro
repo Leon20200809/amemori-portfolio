@@ -1,5 +1,6 @@
 ---
 import ChapterSection from "../ChapterSection.astro";
+import { lineStoreAuthorUrl, lineStoreProducts } from "../../data/line-store";
 import type { Chapter } from "../../data/portfolio";
 
 const { chapter } = Astro.props as { chapter: Chapter };
@@ -16,6 +17,33 @@ const { chapter } = Astro.props as { chapter: Chapter };
         <li>SNS向け素材</li>
       </ul>
     </div>
+    <nav class="p-line-store" aria-labelledby="line-store-heading">
+      <h3 id="line-store-heading">LINE STOREで見る</h3>
+      <ul class="p-line-store__products" role="list">
+        {lineStoreProducts.map(({ kind, label, href }) => (
+          <li>
+            <a
+              class="p-line-store__product"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${kind}：${label}（新しいタブで開きます）`}
+            >
+              <span class="p-line-store__kind">{kind}</span>
+              <span class="p-line-store__label">{label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a
+        class="p-line-store__author"
+        href={lineStoreAuthorUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="あめもりのLINEスタンプ一覧（新しいタブで開きます）"
+      >あめもりのLINEスタンプ一覧 <span aria-hidden="true">↗</span></a>
+    </nav>
     <dl class="p-chapter__facts p-chapter__facts--credits">
       <div><dt>販売</dt><dd>LINE STORE</dd></div>
       <div><dt>制作内容</dt><dd>キャラクターデザイン・スタンプ制作</dd></div>
@@ -23,3 +51,70 @@ const { chapter } = Astro.props as { chapter: Chapter };
     </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-line-store {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    max-inline-size: 46rem;
+  }
+
+  .p-line-store h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .p-line-store__products {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-line-store__product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.625rem;
+    min-block-size: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.375rem;
+    color: var(--color-focus);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .p-line-store__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .p-line-store__kind {
+    grid-column: 1 / -1;
+    color: var(--color-quiet);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .p-line-store__author {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    color: var(--color-focus);
+    font-size: 0.875rem;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    .p-line-store__product:hover .p-line-store__label,
+    .p-line-store__author:hover {
+      text-decoration-thickness: 0.125rem;
+    }
+  }
+</style>
