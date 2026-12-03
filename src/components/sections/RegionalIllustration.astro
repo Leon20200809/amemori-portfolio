@@ -2,6 +2,9 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
+import turtleSeated from "../../assets/works/regional/turtle-seated.webp";
+import turtleStanding from "../../assets/works/regional/turtle-standing.webp";
+import turtleSwimming from "../../assets/works/regional/turtle-swimming.webp";
 import prayerTurtle from "../../assets/works/regional/prayer-turtle.webp";
 import islandShell from "../../assets/works/regional/island-shell.webp";
 import island from "../../assets/works/regional/island.webp";
@@ -28,7 +31,12 @@ const { chapter } = Astro.props;
     <div class="p-chapter__panels">
       <div class="p-chapter__panel p-chapter__panel--blue">
         <h3>キャラクターデザイン</h3>
-        <Artwork src={islandShell} alt="島を背負った亀の全身デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <div class="p-chapter__gallery">
+          <Artwork src={turtleSeated} alt="水色の顔で座る祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+          <Artwork src={turtleStanding} alt="立って前足を上げる祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+          <Artwork src={turtleSwimming} alt="前足を広げて泳ぐ祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+          <Artwork src={islandShell} alt="島を背負った亀の全身デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        </div>
       </div>
       <div class="p-chapter__panel p-chapter__panel--blue">
         <h3>島の風景イメージ</h3>
@@ -39,6 +47,7 @@ const { chapter } = Astro.props;
       <h3>神社の絵馬デザインへの展開</h3>
       <div class="p-chapter__gallery">
         <Artwork src={blueTurtleLandscape} alt="青い亀と島の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={prayerTurtle} alt="波に浮かぶ祈りの亀の絵馬デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={emaShore} alt="島の建物の前を泳ぐ亀の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={emaAqua} alt="水色の絵馬に描かれた泳ぐ亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>

@@ -10,6 +10,8 @@ import AsakusaBook from "../components/sections/AsakusaBook.astro";
 import CharacterDesign from "../components/sections/CharacterDesign.astro";
 import RegionalIllustration from "../components/sections/RegionalIllustration.astro";
 import IllustrationAssets from "../components/sections/IllustrationAssets.astro";
+import LineStickers from "../components/sections/LineStickers.astro";
+import DiscordEmoji from "../components/sections/DiscordEmoji.astro";
 import SocialIllustration from "../components/sections/SocialIllustration.astro";
 import { chapters } from "../data/portfolio";
 const sections: Partial<Record<string, typeof ChapterSection>> = {
@@ -21,6 +23,8 @@ const sections: Partial<Record<string, typeof ChapterSection>> = {
   "regional": RegionalIllustration,
   "illustrations": IllustrationAssets,
   "social": SocialIllustration,
+  line: LineStickers,
+  discord: DiscordEmoji,
 };
 ---
 

@@ -1,7 +1,7 @@
 # Canva・Drive最新版同期 — PR #6 拡張実装指示
 
 更新日：2026-12-03（日本時間）  
-任務状態：**指示更新／LR実装待ち**  
+任務状態：**実装済み／確認待ち**
 対象：[Draft PR #6](https://github.com/Leon20200809/amemori-portfolio/pull/6) ／ `fix/character-names-canva`  
 司令官の指示：2026-12-03、PR #6の**既存ブランチで**最新Canvaと受け渡しDriveを照合し、実装可能な最新版へ更新する。これは従来の「05章改名だけ」の範囲を明示的に拡張する指示。
 

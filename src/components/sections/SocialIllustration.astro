@@ -2,6 +2,14 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
+import bookIntroduction from "../../assets/works/asakusa-book/book-introduction.webp";
+import thumbnailPortrait from "../../assets/works/social/thumbnail-portrait.webp";
+import thumbnailRetouch from "../../assets/works/social/thumbnail-retouch.webp";
+import thumbnailTracing from "../../assets/works/social/thumbnail-tracing.webp";
+import thumbnailStorybook from "../../assets/works/social/thumbnail-storybook.webp";
+import thumbnailChat from "../../assets/works/social/thumbnail-chat.webp";
+import blueJacketKei from "../../assets/works/social/blue-jacket-kei.webp";
+import bearWave from "../../assets/works/social/bear-wave.webp";
 import cover from "../../assets/works/cover.png";
 import eveningStreet from "../../assets/works/illustrations/evening-street.webp";
 import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
@@ -24,9 +32,21 @@ const { chapter } = Astro.props;
       <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
         <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
       <div class="p-chapter__prose"><p>作品紹介や告知など、さまざまなテーマで制作しています。</p></div>
+    </div>
+    <div class="p-chapter__work-group">
+      <h3>SNS用サムネイル・バナー</h3>
+      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+        <Artwork src={thumbnailPortrait} alt="似顔絵制作サービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={thumbnailRetouch} alt="絵本のレタッチ事例を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={thumbnailTracing} alt="イラストのトレースと着色を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={thumbnailStorybook} alt="AIイラストに絵本の世界観を加えるサービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={thumbnailChat} alt="チャット相談サービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
+      <div class="p-chapter__prose"><p>ココナラなど、用途に合わせたデザインも制作しています。</p></div>
     </div>
     <div class="p-chapter__work-group">
       <h3>LINEスタンプ・アイコン</h3>
@@ -40,6 +60,8 @@ const { chapter } = Astro.props;
       <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
         <Artwork src={frame} alt="白い案内枠を持つユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={backpack} alt="リュックを背負って歩くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={blueJacketKei} alt="青い上着を着たケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={bearWave} alt="青い服を着て手を振るクマ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
       <div class="p-chapter__prose"><p>SNSを彩る素材や、背景・フレーム素材なども制作しています。</p></div>
