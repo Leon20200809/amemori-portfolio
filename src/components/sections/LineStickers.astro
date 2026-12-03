@@ -1,8 +1,36 @@
 ---
+import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
+import { lineStoreAuthorUrl, lineStoreProducts } from "../../data/line-store";
 import type { Chapter } from "../../data/portfolio";
+import niceToWorkWithYou from "../../assets/works/line/nice-to-work-with-you.webp";
+import thankYou from "../../assets/works/line/thank-you.webp";
+import goodJob from "../../assets/works/line/good-job.webp";
+import gotIt from "../../assets/works/line/got-it.webp";
+import soundsGood from "../../assets/works/line/sounds-good.webp";
+import iSee from "../../assets/works/line/i-see.webp";
+import itsOkay from "../../assets/works/line/its-okay.webp";
+import sure from "../../assets/works/line/sure.webp";
+import takeCare from "../../assets/works/line/take-care.webp";
+import waitingForYou from "../../assets/works/line/waiting-for-you.webp";
+import goodEvening from "../../assets/works/line/good-evening.webp";
+import trickOrTreat from "../../assets/works/line/trick-or-treat.webp";
 
 const { chapter } = Astro.props as { chapter: Chapter };
+const artworks = [
+  { src: niceToWorkWithYou, alt: "「よろしくお願いします」笑顔で並ぶ青い着物のキャラクターと白いキャラクター" },
+  { src: thankYou, alt: "「ありがとうございます」紅葉を手に笑う青い着物のキャラクター" },
+  { src: goodJob, alt: "「お疲れさまです」提灯のそばで湯飲みを持つキャラクター" },
+  { src: gotIt, alt: "「了解です！」笑顔で親指を立てるキャラクター" },
+  { src: soundsGood, alt: "「いいですね！」親指を立てるキャラクターと笑顔の仲間" },
+  { src: iSee, alt: "「そうなんですね」夕景を背に並ぶ2人のキャラクター" },
+  { src: itsOkay, alt: "「大丈夫ですよ」柵からのぞく白いキャラクターに寄り添う仲間" },
+  { src: sure, alt: "「ぜひ！」笑顔で親指を立てるキャラクター" },
+  { src: takeCare, alt: "「気をつけてね」マフラーを巻いて手を振るキャラクター" },
+  { src: waitingForYou, alt: "「おまちしています！」緑のスクーターのそばで手を上げるキャラクター" },
+  { src: goodEvening, alt: "「こんばんは」三日月と五重塔を背に手すりにもたれるキャラクター" },
+  { src: trickOrTreat, alt: "「Trick or Treat!」魔女の仮装でかぼちゃを持つ2人のキャラクター" },
+];
 ---
 
 <ChapterSection chapter={chapter}>
@@ -16,6 +44,43 @@ const { chapter } = Astro.props as { chapter: Chapter };
         <li>SNS向け素材</li>
       </ul>
     </div>
+    <div class="p-line-gallery">
+      <h3>制作イラスト</h3>
+      <ul class="p-line-gallery__list" role="list">
+        {artworks.map((artwork) => (
+          <li>
+            <Artwork {...artwork} sizes="(min-width: 75rem) 19rem, 46vw" limitToSource />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <nav class="p-line-store" aria-labelledby="line-store-heading">
+      <h3 id="line-store-heading">LINE STOREで見る</h3>
+      <ul class="p-line-store__products" role="list">
+        {lineStoreProducts.map(({ kind, label, href }) => (
+          <li>
+            <a
+              class="p-line-store__product"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${kind}：${label}（新しいタブで開きます）`}
+            >
+              <span class="p-line-store__kind">{kind}</span>
+              <span class="p-line-store__label">{label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a
+        class="p-line-store__author"
+        href={lineStoreAuthorUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="あめもりのLINEスタンプ一覧（新しいタブで開きます）"
+      >あめもりのLINEスタンプ一覧 <span aria-hidden="true">↗</span></a>
+    </nav>
     <dl class="p-chapter__facts p-chapter__facts--credits">
       <div><dt>販売</dt><dd>LINE STORE</dd></div>
       <div><dt>制作内容</dt><dd>キャラクターデザイン・スタンプ制作</dd></div>
@@ -23,3 +88,97 @@ const { chapter } = Astro.props as { chapter: Chapter };
     </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-line-gallery {
+    display: grid;
+    gap: 0.75rem;
+    max-inline-size: 58rem;
+  }
+
+  .p-line-gallery h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .p-line-gallery__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 62rem) {
+    .p-line-gallery__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .p-line-store {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    max-inline-size: 46rem;
+  }
+
+  .p-line-store h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .p-line-store__products {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-line-store__product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.625rem;
+    min-block-size: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.375rem;
+    color: var(--color-focus);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .p-line-store__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .p-line-store__kind {
+    grid-column: 1 / -1;
+    color: var(--color-quiet);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .p-line-store__author {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    color: var(--color-focus);
+    font-size: 0.875rem;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    .p-line-store__product:hover .p-line-store__label,
+    .p-line-store__author:hover {
+      text-decoration-thickness: 0.125rem;
+    }
+  }
+</style>
