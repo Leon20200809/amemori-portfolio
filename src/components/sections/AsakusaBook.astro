@@ -2,6 +2,7 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
+import bookIntroduction from "../../assets/works/asakusa-book/book-introduction.webp";
 import cover from "../../assets/works/cover.png";
 import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
 import market from "../../assets/works/asakusa-book/market.webp";
@@ -17,10 +18,8 @@ const { chapter } = Astro.props;
 
 <ChapterSection chapter={chapter}>
   <div class="p-chapter__body">
-    <div class="p-chapter__prose">
-      <p>見たことのない景色と、美味しいがいっぱいの旅へ。</p>
-    </div>
     <div class="p-book__lead">
+      <p class="p-book__copy"><span>見たことのない景色と、</span><wbr /><span>美味しいがいっぱいの旅へ。</span></p>
       <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 54rem) 30rem, 90vw" />
     </div>
     <div class="p-chapter__prose">
@@ -29,6 +28,7 @@ const { chapter } = Astro.props;
       <p>日本中、そして世界へーー屋台のグルメと出会いを通して、たくさんの人たちとつながっていく心あたたまる絵本です。</p>
     </div>
     <div class="p-chapter__gallery p-chapter__gallery--pair">
+      <Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
       <Artwork src={market} alt="お店の前で食事をする兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
     </div>
@@ -76,3 +76,53 @@ const { chapter } = Astro.props;
     </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-book__lead {
+    position: relative;
+    container-type: inline-size;
+    inline-size: min(100%, 90vw);
+  }
+
+  .p-book__copy {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 4%;
+    inset-inline-start: 7%;
+    inline-size: 70%;
+    margin: 0;
+    color: #f7f4ee;
+    font-size: clamp(0.875rem, 4.4cqi, 1.375rem);
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 0 1px 3px rgb(10 20 32 / 65%);
+  }
+
+  .p-book__copy span {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .p-book__copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: -0.45rem -0.3rem -0.4rem -0.55rem;
+    background: rgb(10 22 42 / 58%);
+    mask-image: linear-gradient(to right, transparent, black 0.55rem, black 86%, transparent),
+      linear-gradient(to bottom, transparent, black 0.45rem, black calc(100% - 0.4rem), transparent);
+    mask-composite: intersect;
+    content: "";
+  }
+
+  @media (forced-colors: active) {
+    .p-book__copy {
+      color: CanvasText;
+      background: Canvas;
+      text-shadow: none;
+    }
+
+    .p-book__copy::before {
+      display: none;
+    }
+  }
+</style>

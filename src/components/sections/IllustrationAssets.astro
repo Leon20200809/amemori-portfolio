@@ -2,6 +2,9 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
+import doorwayKei from "../../assets/works/illustrations/doorway-kei.webp";
+import nightIcon from "../../assets/works/illustrations/night-icon.webp";
+import groupPortrait from "../../assets/works/illustrations/group-portrait.webp";
 import morning from "../../assets/works/illustrations/morning.webp";
 import writing from "../../assets/works/illustrations/writing.webp";
 import bread from "../../assets/works/illustrations/bread.webp";
@@ -36,6 +39,7 @@ const { chapter } = Astro.props;
       <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
         <Artwork src={morning} alt="目覚まし時計と布団の中のユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={doorwayKei} alt="扉から顔を出すケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bread} alt="パンを手にしたカピバラ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={turtleCook} alt="屋台で調理する亀のキャラクター" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={panda} alt="料理人の服を着たパンダ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -45,6 +49,7 @@ const { chapter } = Astro.props;
     <div class="p-chapter__work-group">
       <h3>似顔絵・人物イラスト</h3>
       <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+        <Artwork src={groupPortrait} alt="大人ふたりと子どもふたりの似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={redCapPose} alt="赤い帽子の人物のポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={redCapFront} alt="赤い帽子の人物の正面ポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={plants} alt="観葉植物に囲まれたふたり" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -59,6 +64,7 @@ const { chapter } = Astro.props;
         <Artwork src={hello} alt="「こんにちは Hello!」と挨拶する兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={fireworks} limitToSource alt="花火を背景にしたユウのアイコン" sizes="128px" />
         <Artwork src={swimming} limitToSource alt="浮き輪に乗るユウのアイコン" sizes="128px" />
+        <Artwork src={nightIcon} alt="星空の下、布団に入ったユウと小さなケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={festival} limitToSource alt="うちわを持つユウのアイコン" sizes="128px" />
       </div>
       <div class="p-chapter__prose"><p>季節のイベントや日常使いできる、LINEスタンプ・アイコン素材です。</p></div>

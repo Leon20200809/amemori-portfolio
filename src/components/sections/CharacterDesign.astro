@@ -2,6 +2,17 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
+import wishTurtleListening from "../../assets/works/characters/wish-turtle-listening.webp";
+import wishTurtleSleeping from "../../assets/works/characters/wish-turtle-sleeping.webp";
+import wishTurtleSmile from "../../assets/works/characters/wish-turtle-smile.webp";
+import wishTurtleSeated from "../../assets/works/characters/wish-turtle-seated.webp";
+import masa from "../../assets/works/characters/masa.webp";
+import yukimaru from "../../assets/works/characters/yukimaru.webp";
+import asakusaCart from "../../assets/works/characters/asakusa-cart.webp";
+import schoolboyPoses from "../../assets/works/characters/schoolboy-poses.webp";
+import owlClock from "../../assets/works/characters/owl-clock.webp";
+import schoolLight from "../../assets/works/game/school-light.webp";
+import clockTower from "../../assets/works/game/clock-tower.webp";
 import keiReading from "../../assets/works/characters/kei-reading.webp";
 import yu from "../../assets/works/asakusa-book/yu.webp";
 import hao from "../../assets/works/characters/hao.webp";
@@ -22,6 +33,12 @@ const { chapter } = Astro.props;
   <div class="p-chapter__body">
     <div class="p-chapter__panel p-chapter__panel--note">
       <h3>願いの亀</h3>
+      <div class="p-chapter__gallery">
+        <Artwork src={wishTurtleListening} alt="目を閉じて耳を傾ける願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={wishTurtleSleeping} alt="青い甲羅を背負い眠る願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={wishTurtleSmile} alt="正面を向いて微笑む願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={wishTurtleSeated} alt="座って目を閉じる願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+      </div>
       <p>みんなの願いをのせて、ゆっくり歩く、やさしい亀の子。</p>
       <dl class="p-chapter__facts">
         <div><dt>性格</dt><dd>のんびり・やさしい・聞き上手</dd></div>
@@ -53,9 +70,9 @@ const { chapter } = Astro.props;
           </div>
         </div>
         <div class="p-chapter__person">
-          <Artwork src={hao} alt="料理をするパンダのハオ" sizes="(min-width: 45rem) 10rem, 30vw" />
+          <Artwork src={hao} alt="料理をするパンダのタンタン" sizes="(min-width: 45rem) 10rem, 30vw" />
           <div class="p-chapter__prose">
-            <h5>ハオ</h5>
+            <h5>タンタン</h5>
             <p>パンダ／中国</p>
             <p>元気で豪快な料理人。中華の味でみんなを笑顔にする。</p>
           </div>
@@ -77,6 +94,7 @@ const { chapter } = Astro.props;
           </div>
         </div>
         <div class="p-chapter__person">
+          <Artwork src={masa} alt="揚げ物を持つブルドッグのマサ" sizes="(min-width: 45rem) 10rem, 30vw" />
           <div class="p-chapter__prose">
             <h5>マサ</h5>
             <p>ブルドッグ／浅草</p>
@@ -84,14 +102,18 @@ const { chapter } = Astro.props;
           </div>
         </div>
         <div class="p-chapter__person">
+          <Artwork src={yukimaru} alt="料理人の衣装を着たペンギンのユキマル" sizes="(min-width: 45rem) 10rem, 30vw" />
           <div class="p-chapter__prose">
-            <h5>カイ</h5>
+            <h5>ユキマル</h5>
             <p>ペンギン / 北極</p>
             <p>真面目でクール。寿司作りが得意で旅の記録もつけている</p>
           </div>
         </div>
       </div>
       <h4>世界観・設定</h4>
+      <div class="p-chapter__gallery p-chapter__gallery--single">
+        <Artwork src={asakusaCart} alt="赤と黄の屋根が付いた浅草の屋台" sizes="18rem" />
+      </div>
       <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
     </div>
     <div class="p-chapter__panel p-chapter__panel--warm">
@@ -99,6 +121,10 @@ const { chapter } = Astro.props;
       <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 53rem, 90vw" />
       <div class="p-chapter__gallery p-chapter__gallery--pair">
         <Artwork src={sign} alt="夜の学校で案内板の文字を指す手" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={schoolLight} alt="夜の学校で塔を照らす光" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={clockTower} alt="フクロウの時計と少年" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={schoolboyPoses} alt="赤い上着と黄の上着を着た少年の表情とポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
+        <Artwork src={owlClock} alt="フクロウの顔が付いた時計" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={school} alt="時計のある夜の校舎" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
       <p>物語の進行に合わせて、背景・キャラクター・謎解きの場面を1ページずつ制作しています。</p>

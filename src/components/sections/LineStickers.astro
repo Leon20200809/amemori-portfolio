@@ -1,0 +1,25 @@
+---
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+
+const { chapter } = Astro.props as { chapter: Chapter };
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <div class="p-chapter__panel p-chapter__panel--note">
+      <p>日常のやり取りで使いやすい表情とポーズを意識し、親しみやすいキャラクターで制作しています。キャラクターの個性が伝わる、やさしく楽しいスタンプを目指しました。</p>
+      <ul>
+        <li>LINEスタンプ制作</li>
+        <li>絵文字制作</li>
+        <li>キャラクターデザイン</li>
+        <li>SNS向け素材</li>
+      </ul>
+    </div>
+    <dl class="p-chapter__facts p-chapter__facts--credits">
+      <div><dt>販売</dt><dd>LINE STORE</dd></div>
+      <div><dt>制作内容</dt><dd>キャラクターデザイン・スタンプ制作</dd></div>
+      <div><dt>使用ツール</dt><dd>CLIP STUDIO PAINT・Procreate</dd></div>
+    </dl>
+  </div>
+</ChapterSection>

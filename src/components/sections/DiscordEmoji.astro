@@ -1,0 +1,114 @@
+---
+import Artwork from "../Artwork.astro";
+import ChapterSection from "../ChapterSection.astro";
+import type { Chapter } from "../../data/portfolio";
+import morningEmoji from "../../assets/works/discord/morning-emoji.webp";
+import discordExample from "../../assets/works/discord/discord-example.webp";
+import iceInvitation from "../../assets/works/discord/ice-invitation.webp";
+import waterHat from "../../assets/works/discord/water-hat.webp";
+import festivalFan from "../../assets/works/discord/festival-fan.webp";
+import sleepingStars from "../../assets/works/discord/sleeping-stars.webp";
+import greeting from "../../assets/works/discord/greeting.webp";
+import gentleSmile from "../../assets/works/discord/gentle-smile.webp";
+import impressed from "../../assets/works/discord/impressed.webp";
+import waveGoodbye from "../../assets/works/discord/wave-goodbye.webp";
+import sunglasses from "../../assets/works/discord/sunglasses.webp";
+import okSign from "../../assets/works/discord/ok-sign.webp";
+import summerTreat from "../../assets/works/discord/summer-treat.webp";
+import comfort from "../../assets/works/discord/comfort.webp";
+import excited from "../../assets/works/discord/excited.webp";
+import celebrate from "../../assets/works/discord/celebrate.webp";
+import salute from "../../assets/works/discord/salute.webp";
+import sparklers from "../../assets/works/discord/sparklers.webp";
+import fireworksNight from "../../assets/works/discord/fireworks-night.webp";
+import ramune from "../../assets/works/discord/ramune.webp";
+
+const { chapter } = Astro.props as { chapter: Chapter };
+const emojis = [
+  { src: iceInvitation, alt: "かき氷に誘う笑顔のユウ" },
+  { src: waterHat, alt: "帽子をかぶりボトルを持ったユウ" },
+  { src: festivalFan, alt: "赤いうちわを持つユウ" },
+  { src: sleepingStars, alt: "星の下で布団に入るユウとケイ" },
+  { src: greeting, alt: "手を上げて挨拶するユウ" },
+  { src: gentleSmile, alt: "手をそろえて笑うユウ" },
+  { src: impressed, alt: "きらめきに囲まれて驚くユウ" },
+  { src: waveGoodbye, alt: "手を振るユウ" },
+  { src: sunglasses, alt: "サングラスをかけたユウ" },
+  { src: okSign, alt: "指でOKの形をつくるユウ" },
+  { src: summerTreat, alt: "帽子をかぶり飲み物を持つユウと仲間" },
+  { src: comfort, alt: "頭をなでられるユウ" },
+  { src: excited, alt: "期待に胸を弾ませるユウ" },
+  { src: celebrate, alt: "飛び跳ねて喜ぶユウ" },
+  { src: salute, alt: "手を上げて了解するユウ" },
+  { src: sparklers, alt: "線香花火を持ったユウ" },
+  { src: fireworksNight, alt: "打ち上げ花火とユウ" },
+  { src: ramune, alt: "ラムネの瓶を持つユウ" },
+];
+---
+
+<ChapterSection chapter={chapter}>
+  <div class="p-chapter__body">
+    <div class="p-chapter__work-group">
+      <div class="p-discord__gallery p-discord__gallery--lead">
+        <Artwork src={morningEmoji} alt="頭の上に黄色い光が描かれたユウの挨拶" sizes="8rem" limitToSource />
+        <Artwork src={festivalFan} alt="赤いうちわを持つユウ" sizes="8rem" limitToSource />
+        <Artwork src={sleepingStars} alt="星の下で布団に入るユウとケイ" sizes="8rem" limitToSource />
+      </div>
+      <div class="p-chapter__prose">
+        <p>オリジナルキャラクター「ユウ」のDiscord用絵文字を40種類制作し、無料で配布しました。日常や季節のシーンで使える、かわいくて便利な絵文字セットです。</p>
+      </div>
+    </div>
+    <div class="p-chapter__panel p-chapter__panel--warm">
+      <h3>絵文字一覧（抜粋）</h3>
+      <div class="p-discord__gallery">
+        {emojis.map((emoji) => <Artwork {...emoji} sizes="5rem" limitToSource />)}
+      </div>
+    </div>
+    <div class="p-chapter__work-group">
+      <h3>使用イメージ</h3>
+      <Artwork src={discordExample} alt="Discordのメッセージでユウの絵文字を使った例" sizes="(min-width: 75rem) 35rem, 90vw" limitToSource />
+    </div>
+    <div class="p-chapter__panels">
+      <div class="p-chapter__panel p-chapter__panel--note">
+        <h3>企画・制作について</h3>
+        <p>季節のイベントや日常シーンで使える、使いやすさと可愛さを両立した絵文字を制作しました。SNSやコミュニティでの交流がもっと楽しくなるよう、キャラクターの魅力を活かしたデザインにしました。</p>
+      </div>
+      <div class="p-chapter__panel p-chapter__panel--note">
+        <h3>仕様・利用条件</h3>
+        <ul>
+          <li>全40種類（PNG 128x128px）</li>
+          <li>無料でご利用いただけます</li>
+          <li>商用利用も可能（要クレジット表記）</li>
+          <li>再配布・改変はご遠慮ください</li>
+        </ul>
+      </div>
+    </div>
+    <dl class="p-chapter__facts p-chapter__facts--credits">
+      <div><dt>制作期間</dt><dd>2026年9月～10月（1ヶ月）</dd></div>
+      <div><dt>作業範囲</dt><dd>イラストデザイン／配布企画</dd></div>
+    </dl>
+  </div>
+</ChapterSection>
+
+<style>
+  .p-discord__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.4rem), 1fr));
+    gap: 0.5rem;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .p-discord__gallery > :global(.c-artwork) {
+    inline-size: min(100%, 5rem);
+  }
+
+  .p-discord__gallery--lead {
+    grid-template-columns: repeat(3, minmax(0, 8rem));
+    justify-content: center;
+  }
+
+  .p-discord__gallery--lead > :global(.c-artwork) {
+    inline-size: 100%;
+  }
+</style>
