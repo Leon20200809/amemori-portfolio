@@ -2,20 +2,20 @@
 
 作成日：2026-11-30（日本時間）  
 更新日：2026-12-02（日本時間）  
-版：0.6 — Canva最新版のキャラクター改名
+版：0.7 — 最新Canva・Drive同期（PR #6拡張）
 
 Canvaの作品・文章・世界観を保ちながら、作品を見やすいWebサイトにするための実装資料です。AstroとCloudflareの公開基盤、表紙・目次・8章の本文は実装済みです。
 
 ## 現在工程の優先資料
 
-**現在の実装範囲・確認条件は[キャラクター改名の反映](character-name-sync.md)を最優先で参照してください。** 作品表示改善PR #4と章間余白PR #5はマージ済みです。過去の指示書は工程記録として残し、今回の作業を拡張する根拠にはしません。
+**今回の更新範囲・確認条件は[Canva・Drive最新版同期](canva-drive-sync-2026-12-03.md)を最優先で参照してください。** 司令官の2026-12-03指示で、PR #6の既存ブランチを使い、改名対応に加え、新たに到着した原画と最新版Canvaを照合してWebに反映します。改名の[元指示書](character-name-sync.md)は履歴として残します。
 
 ## 現在地と今回の範囲
 
 - Astro `^7.4.13`、Node要件 `>=22.23.4`、lockfileを引き継ぎます。Workers Static Assetsの出力は `./dist`。初期化や公開基盤の作り直しは不要です。
 - 表紙・ナビはPR #3で `main@90d39e5` へ、章本文・目次下の3リンクは[PR #2](https://github.com/Leon20200809/amemori-portfolio/pull/2)で `main@77270b2` へマージ済みです。
-- 実装済みはABOUT ME・絵本・季節の挨拶・キャラクター・地域・ゲーム・イラスト素材・SNSの8章です。LINE・Discordは見出しとアンカーを維持し、未受領・未照合の画像は[受領表](asset-intake.csv)で管理します。
-- **PR #5の章間余白調整まで `main@5965900` にマージ済み。現在の作業先は `fix/character-names-canva` のDraft PRです。** 05章の名称2件のみ変更し、画像や他章の構造は変更しません。06章の画像追加は素材照合後の別PRにします。
+- 実装済みはABOUT ME・絵本・季節の挨拶・キャラクター・地域・ゲーム・イラスト素材・SNSの8章です。LINE・Discordは現時点で見出し・アンカーだけですが、Driveに2026-12-02以降素材が到着しており、今回の同期対象です。未照合画像は[受領表](asset-intake.csv)で管理します。
+- **PR #7（誤字・リスト表示修正）まで `main@2956a5d` にマージ済み。現在の作業先は `fix/character-names-canva` のDraft PR #6です。** まず最新mainを取り込み、PR #7の修正を保持した上で、Canva・Drive最新版の画像・作品紹介を同期します。未照合画像の推測掲載は禁止です。
 - 作業ブランチへの通常pushで実装と比較画像を届けます。Cloudflare設定の再確認をpush条件にしません。今回のmainへのマージ・公開は司令官の確認後です。
 - 公開URL：https://amemori-portfolio.kindlyhearted666.workers.dev/
 - 素材の正本は[受け渡しDrive](https://drive.google.com/drive/folders/1bEgawsvR54VWO3TCKXqJsVKPv8cRXzU0)です。Canva書き出し画像一式は司令官が破棄済みのため、過去の取得数を現在の素材在庫に数えません。Canvaは原文・配置の参照に使います。
@@ -23,7 +23,8 @@ Canvaの作品・文章・世界観を保ちながら、作品を見やすいWeb
 
 ## 最初に読む順番
 
-1. [キャラクター改名の反映](character-name-sync.md)：今回の実装範囲・基準・検証。
+1. [Canva・Drive最新版同期](canva-drive-sync-2026-12-03.md)：今回の実装範囲・素材対応・検証。
+10. [キャラクター改名の反映](character-name-sync.md)：PR #6開始時の改名指示の記録。
 2. [章間余白の微調整](chapter-spacing.md)：PR #5で完了した工程の記録。
 3. [作品を主役にする表示改善](artwork-presentation.md)：PR #4で完了した工程の記録。
 4. [実装キュー](implementation-queue.md)：章本文の実装記録・素材対応・残件。
@@ -47,7 +48,7 @@ Canvaの作品・文章・世界観を保ちながら、作品を見やすいWeb
 
 ## 前提の優先順位
 
-ユーザーの最新指示が最優先です。現在の05章キャラクター改名はcharacter-name-sync.md、素材状況は実装キューと受領表を基準にします。本READMEと主仕様書は共通方針・原稿の参照に使います。リポジトリにAGENTS.mdはありません。原文の文字列はCanvaとsource内の記録を参照し、必要な箇所を照合します。
+ユーザーの最新指示が最優先です。現在の最新版同期はcanva-drive-sync-2026-12-03.md、素材状況は実装キューと受領表を基準にします。本READMEと主仕様書は共通方針・原稿の参照に使います。リポジトリにAGENTS.mdはありません。原文の文字列はCanvaとsource内の記録を参照し、必要な箇所を照合します。
 
 縦長1ページ、Astroの静的生成、Workers Static Assets、PC左Sticky／SP開閉目次は採用済みです。各章の細かな段組みや画像配置は、後続で素材に合わせて調整します。
 
