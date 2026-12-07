@@ -1,7 +1,8 @@
 # 章タイトルの視覚階層・章境界の改善 — LR実装指示
 
 策定：2026-12-07（日本時間）  
-状態：**指示書のみ／実装待ち**（実装中 → 確認待ち）  
+状態：**確認待ち**（実装・ブラウザ比較済み）
+
 ブランチ：`feat/chapter-title-hierarchy`／Draft PR（本PRに実装コミットを積む）  
 起点：`main@06c5915`（LINE作品ギャラリー・販売導線PR #10マージ済み）  
 ソース：[Muse第三者診断](review/chapter-title-hierarchy/muse-proposal-2026-12-03.md)（2026-12-03）
