@@ -466,6 +466,21 @@ body {
   }
 }
 
+/* 同サイズの4点だけ、狭い幅では2×2、PCでは1行にする。 */
+.p-chapter__gallery--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 62rem) {
+  .p-chapter__gallery--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.p-chapter__gallery--top {
+  align-items: start;
+}
+
 .p-chapter__gallery--single {
   grid-template-columns: minmax(0, 18rem);
   justify-content: center;

@@ -49,7 +49,7 @@ const artworks = [
       <ul class="p-line-gallery__list" role="list">
         {artworks.map((artwork) => (
           <li>
-            <Artwork {...artwork} sizes="(min-width: 75rem) 19rem, 46vw" limitToSource />
+            <Artwork {...artwork} sizes="(min-width: 75rem) 14rem, (min-width: 62rem) 23vw, (min-width: 45rem) 30vw, 46vw" limitToSource />
           </li>
         ))}
       </ul>
@@ -111,9 +111,20 @@ const artworks = [
     list-style: none;
   }
 
-  @media (min-width: 62rem) {
+  .p-line-gallery__list :global(.c-artwork) {
+    aspect-ratio: 1;
+    object-fit: scale-down;
+  }
+
+  @media (min-width: 45rem) {
     .p-line-gallery__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .p-line-gallery__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 

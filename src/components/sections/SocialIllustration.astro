@@ -29,7 +29,7 @@ const { chapter } = Astro.props;
   <div class="p-chapter__body">
     <div class="p-chapter__work-group">
       <h3>Instagram投稿画像・カルーセル</h3>
-      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__gallery p-social__gallery--carousel p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
         <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -39,7 +39,7 @@ const { chapter } = Astro.props;
     </div>
     <div class="p-chapter__work-group">
       <h3>SNS用サムネイル・バナー</h3>
-      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__gallery p-social__gallery--banners p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
         <Artwork src={thumbnailPortrait} alt="似顔絵制作サービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailRetouch} alt="絵本のレタッチ事例を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailTracing} alt="イラストのトレースと着色を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -95,3 +95,18 @@ const { chapter } = Astro.props;
     </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-social__gallery--carousel > :global(.c-artwork),
+  .p-social__gallery--banners > :global(.c-artwork) {
+    object-fit: scale-down;
+  }
+
+  .p-social__gallery--carousel > :global(.c-artwork) {
+    aspect-ratio: 7 / 10;
+  }
+
+  .p-social__gallery--banners > :global(.c-artwork) {
+    aspect-ratio: 6 / 5;
+  }
+</style>

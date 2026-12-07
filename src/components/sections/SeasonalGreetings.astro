@@ -45,12 +45,14 @@ const cards = [
   .p-greetings__gallery {
     display: grid;
     gap: clamp(1.25rem, 2vw, 1.65rem);
+    align-items: start;
     justify-items: center;
   }
 
   .p-greetings__gallery > :global(.c-artwork) {
     inline-size: min(100%, 25rem);
-    max-inline-size: max-content;
+    aspect-ratio: 233 / 313;
+    object-fit: scale-down;
     outline: 1px solid var(--color-rule);
   }
 

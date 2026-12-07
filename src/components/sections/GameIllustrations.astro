@@ -20,24 +20,24 @@ const { chapter } = Astro.props as { chapter: Chapter };
       <Artwork
         src={safe}
         alt="金庫を開く少年"
-        sizes="(min-width: 75rem) 60rem, 92vw"
+        sizes="(min-width: 54rem) 48rem, 92vw"
       />
     </div>
     <div class="p-game__scenes">
       <Artwork
         src={tower}
         alt="少年とフクロウと時計台"
-        sizes="(min-width: 45rem) 40vw, 85vw"
+        sizes="(min-width: 54rem) 23rem, (min-width: 45rem) 45vw, 92vw"
       />
       <Artwork
         src={sign}
         alt="案内板を指す手の接写"
-        sizes="(min-width: 45rem) 40vw, 92vw"
+        sizes="(min-width: 54rem) 23rem, (min-width: 45rem) 45vw, 92vw"
       />
       <Artwork
         src={light}
         alt="フクロウから学校へ伸びる光"
-        sizes="(min-width: 45rem) 40vw, 92vw"
+        sizes="(min-width: 54rem) 23rem, (min-width: 45rem) 45vw, 92vw"
       />
     </div>
     <div class="p-chapter__panel p-chapter__panel--note">
@@ -58,20 +58,20 @@ const { chapter } = Astro.props as { chapter: Chapter };
 </ChapterSection>
 
 <style>
-  .p-game__lead > :global(.c-artwork) {
-    max-inline-size: max-content;
+  .p-game__lead,
+  .p-game__scenes {
+    inline-size: min(100%, 48rem);
     margin-inline: auto;
   }
 
   .p-game__scenes {
     display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
-    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
   }
 
-  .p-game__scenes > :global(.c-artwork):first-child {
-    max-inline-size: 25rem;
-    margin-inline: auto;
+  .p-game__scenes > :global(.c-artwork) {
+    aspect-ratio: 3 / 2;
+    object-fit: scale-down;
   }
 
   .p-chapter__panel .p-chapter__features {
@@ -82,7 +82,16 @@ const { chapter } = Astro.props as { chapter: Chapter };
 
   @media (min-width: 45rem) {
     .p-game__scenes {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .p-game__scenes > :global(.c-artwork) {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .p-game__scenes > :global(.c-artwork):last-child {
+      grid-column: 2 / span 2;
     }
   }
 </style>
