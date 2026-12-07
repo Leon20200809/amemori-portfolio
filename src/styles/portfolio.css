@@ -1,5 +1,6 @@
 :root {
   --color-paper: #fff;
+  --color-surface-neutral: #e5e3de;
   --color-ink: #252522;
   --color-rule: #d9d8d3;
   --color-quiet: #615d54;
@@ -221,9 +222,16 @@ body {
 
 .p-chapter__title {
   margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.5rem);
   scroll-margin-block-start: calc(var(--toc-bar) + 1.25rem);
-  font-size: clamp(1.2rem, 2.5vw, 1.9rem);
-  line-height: 1.4;
+  background: var(--color-surface-neutral);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.p-chapter__title span:last-child {
+  text-wrap: balance;
 }
 
 @media (min-width: 75rem) {
@@ -308,7 +316,7 @@ body {
 
 .p-chapter__panel {
   padding: clamp(1rem, 2.75vw, 1.65rem);
-  background: #f3f2ef;
+  background: var(--color-surface-neutral);
   border-radius: 0.65rem;
 }
 
