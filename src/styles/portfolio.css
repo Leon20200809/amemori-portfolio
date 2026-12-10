@@ -97,7 +97,7 @@ body {
 
 .p-contents {
   position: sticky;
-  z-index: 1;
+  z-index: 10;
   inset-block-start: 0;
   background: var(--color-paper);
   border-block-end: 1px solid var(--color-rule);
@@ -464,6 +464,21 @@ body {
   .p-chapter__people {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* 同サイズの4点だけ、狭い幅では2×2、PCでは1行にする。 */
+.p-chapter__gallery--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 62rem) {
+  .p-chapter__gallery--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.p-chapter__gallery--top {
+  align-items: start;
 }
 
 .p-chapter__gallery--single {

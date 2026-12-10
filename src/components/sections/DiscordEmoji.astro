@@ -93,14 +93,16 @@ const emojis = [
 <style>
   .p-discord__gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.4rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 4.125rem));
+    justify-content: center;
     gap: 0.5rem;
     align-items: center;
     justify-items: center;
   }
 
   .p-discord__gallery > :global(.c-artwork) {
-    inline-size: min(100%, 5rem);
+    aspect-ratio: 1;
+    object-fit: scale-down;
   }
 
   .p-discord__gallery--lead {
@@ -108,7 +110,15 @@ const emojis = [
     justify-content: center;
   }
 
-  .p-discord__gallery--lead > :global(.c-artwork) {
-    inline-size: 100%;
+  @media (min-width: 24rem) {
+    .p-discord__gallery:not(.p-discord__gallery--lead) {
+      grid-template-columns: repeat(6, minmax(0, 4.125rem));
+    }
+  }
+
+  @media (min-width: 45rem) {
+    .p-discord__gallery:not(.p-discord__gallery--lead) {
+      grid-template-columns: repeat(9, minmax(0, 4.125rem));
+    }
   }
 </style>
