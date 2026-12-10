@@ -20,63 +20,182 @@ const { chapter } = Astro.props;
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__work-group">
-      <h3>祈りの亀</h3>
-      <div class="p-chapter__panel p-chapter__panel--blue p-chapter__work-surface p-regional__lead">
-        <Artwork src={prayerTurtle} alt="島を背負い、波の間にいる祈りの亀" sizes="(min-width: 75rem) 33rem, 86vw" />
-      </div>
-      <div class="p-chapter__prose"><p>コンペ応募作品｜太平洋に浮かぶ港町をモチーフにしたキャラクター提案。小さな島を囲む海や地域の文化、人々の願いをモチーフに、海と人をつなぐ「願いの旅をする亀」としてデザインしました。</p></div>
+  <dl class="p-chapter__facts p-regional__credits">
+    <div><dt>制作期間</dt><dd>2026年8月（2日間）</dd></div>
+    <div><dt>作業範囲</dt><dd>キャラクターデザイン／設定構築／イラスト制作</dd></div>
+    <div><dt>制作環境</dt><dd>iPad（デジタルイラスト環境）</dd></div>
+  </dl>
+  <div class="p-chapter__body p-regional__body">
+    <div class="p-regional__pair p-regional__panel">
+      <section class="p-chapter__prose p-regional__intro">
+        <h3>祈りの亀</h3>
+        <p>コンペ応募作品｜太平洋に浮かぶ港町をモチーフにしたキャラクター提案。小さな島を囲む海や地域の文化、人々の願いをモチーフに、海と人をつなぐ「願いの旅をする亀」としてデザインしました。</p>
+        <Artwork src={prayerTurtle} alt="島を背負い、波の間にいる祈りの亀" sizes="(min-width: 45rem) 26rem, 86vw" />
+      </section>
+      <section class="p-chapter__prose p-regional__points">
+        <h3>キャラクターの見どころ</h3>
+        <dl class="p-chapter__points">
+          <div><dt>甲羅</dt><dd>海辺の神社のマークをモチーフにした模様。</dd></div>
+          <div><dt>海との関わり</dt><dd>島の周辺では服を着ず、海を自由に移動。</dd></div>
+          <div><dt>色の変化</dt><dd>海を越える旅では、甲羅の色が変化。</dd></div>
+          <div><dt>願いを運ぶ</dt><dd>神社の絵馬のひもを結び、願いを運ぶ旅へ。</dd></div>
+          <div><dt>地域とのつながり</dt><dd>海の記憶や人々の願いを受け取り、未来へ届ける。</dd></div>
+        </dl>
+      </section>
     </div>
-    <div class="p-chapter__panels">
-      <div class="p-chapter__panel p-chapter__panel--blue">
+    <div class="p-regional__pair p-regional__pair--island p-regional__panel">
+      <section>
         <h3>キャラクターデザイン</h3>
-        <div class="p-chapter__gallery p-chapter__gallery--four">
+        <div class="p-regional__gallery">
           <Artwork src={turtleSeated} alt="水色の顔で座る祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
           <Artwork src={turtleStanding} alt="立って前足を上げる祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
           <Artwork src={turtleSwimming} alt="前足を広げて泳ぐ祈りの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
           <Artwork src={islandShell} alt="島を背負った亀の全身デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         </div>
-      </div>
-      <div class="p-chapter__panel p-chapter__panel--blue">
+      </section>
+      <section class="p-regional__island">
         <h3>島の風景イメージ</h3>
         <Artwork src={island} alt="海に囲まれた島の風景" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-      </div>
+      </section>
     </div>
-    <div class="p-chapter__panel p-chapter__panel--blue">
+    <section class="p-regional__panel">
       <h3>神社の絵馬デザインへの展開</h3>
-      <div class="p-chapter__gallery p-chapter__gallery--four">
+      <div class="p-regional__gallery">
         <Artwork src={blueTurtleLandscape} alt="青い亀と島の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={prayerTurtle} alt="波に浮かぶ祈りの亀の絵馬デザイン" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={emaShore} alt="島の建物の前を泳ぐ亀の絵馬" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={emaAqua} alt="水色の絵馬に描かれた泳ぐ亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-    </div>
-    <div class="p-chapter__panel p-chapter__panel--note">
-      <h3>キャラクターの見どころ</h3>
-      <dl class="p-chapter__points">
-        <div><dt>甲羅</dt><dd>海辺の神社のマークをモチーフにした模様。</dd></div>
-        <div><dt>海との関わり</dt><dd>島の周辺では服を着ず、海を自由に移動。</dd></div>
-        <div><dt>色の変化</dt><dd>海を越える旅では、甲羅の色が変化。</dd></div>
-        <div><dt>願いを運ぶ</dt><dd>神社の絵馬のひもを結び、願いを運ぶ旅へ。</dd></div>
-        <div><dt>地域とのつながり</dt><dd>海の記憶や人々の願いを受け取り、未来へ届ける。</dd></div>
-      </dl>
-    </div>
-    <div class="p-chapter__panel p-chapter__panel--note">
+    </section>
+    <div class="p-chapter__prose p-regional__note">
       <p>地域の魅力を伝えるために、伝統と自然、そして人々の願いをテーマにしたキャラクターと風景イラストを制作しました。</p>
       <p>観光活性化と地域愛の醸成を目的とし、祈りの亀が海を超えて希望を運ぶ姿を通して、地域の温かさと未来への想いを表現しています。</p>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>制作期間</dt><dd>2026年8月（2日間）</dd></div>
-      <div><dt>作業範囲</dt><dd>キャラクターデザイン／設定構築／イラスト制作</dd></div>
-      <div><dt>制作環境</dt><dd>iPad（デジタルイラスト環境）</dd></div>
-    </dl>
   </div>
 </ChapterSection>
 
 <style>
-  .p-regional__lead > :global(.c-artwork) {
-    inline-size: min(100%, 33rem);
+  .p-regional__body {
+    --regional-paper: #faf7f0;
+    --regional-inset: #efebe2;
+    --regional-label: #29abe2;
+    gap: clamp(0.8rem, 1.9vw, 1.4rem);
+  }
+
+  .p-regional__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-regional__panel,
+  .p-regional__note {
+    min-inline-size: 0;
+    padding: clamp(0.75rem, 1.8vw, 1.2rem);
+  }
+
+  .p-regional__panel {
+    background: var(--regional-paper);
+    border-radius: 0.8rem;
+  }
+
+  .p-regional__body h3 {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin: 0 0 0.6rem;
+    padding: 0.22rem 0.72rem;
+    border-radius: 1rem;
+    background: var(--regional-label);
+    color: #11262d;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .p-regional__pair,
+  .p-regional__gallery {
+    display: grid;
+    min-inline-size: 0;
+    gap: clamp(0.6rem, 1.4vw, 1rem);
+  }
+
+  .p-regional__pair > section {
+    min-inline-size: 0;
+  }
+
+  .p-regional__intro :global(.c-artwork),
+  .p-regional__island :global(.c-artwork) {
+    max-inline-size: 26rem;
     margin-inline: auto;
+  }
+
+  .p-regional__points {
+    padding: clamp(0.65rem, 2vw, 1.1rem);
+    border-radius: 0.6rem;
+    background: var(--regional-inset);
+  }
+
+  .p-regional__points dl {
+    margin: 0;
+  }
+
+  .p-regional__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .p-regional__gallery :global(.c-artwork) {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .p-regional__note {
+    max-inline-size: none;
+    background: #ededed;
+  }
+
+  @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-regional__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-regional__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-regional__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-regional__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-regional__pair {
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    }
+
+    .p-regional__pair--island {
+      grid-template-columns: minmax(0, 3.1fr) minmax(0, 1.25fr);
+      align-items: end;
+    }
+
+    .p-regional__island {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+
+    .p-regional__island h3 {
+      margin: 0.45rem 0 0;
+    }
+
+    .p-regional__gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 </style>
