@@ -3,8 +3,9 @@ import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
 import bookIntroduction from "../../assets/works/asakusa-book/book-introduction.webp";
-import cover from "../../assets/works/cover.png";
-import foodStall from "../../assets/works/asakusa-book/food-stall.webp";
+import hero from "../../assets/works/asakusa-book/window-hero.webp";
+import foodStall from "../../assets/works/asakusa-book/food-stall-scene.webp";
+import kaminarimon from "../../assets/works/asakusa-book/kaminarimon.webp";
 import market from "../../assets/works/asakusa-book/market.webp";
 import kei from "../../assets/works/asakusa-book/kei.webp";
 import yu from "../../assets/works/asakusa-book/yu.webp";
@@ -17,48 +18,63 @@ const { chapter } = Astro.props;
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-book__lead">
+  <dl class="p-chapter__facts p-book__credits">
+    <div><dt>制作期間</dt><dd>2025年7月〜現在</dd></div>
+    <div>
+      <dt>作業範囲</dt>
+      <dd>
+        <span>ストーリー構成</span> <span>/ キャラクターデザイン</span>
+        <span>/ ページレイアウト</span> <span>/ イラスト制作</span>
+      </dd>
+    </div>
+  </dl>
+  <div class="p-chapter__body p-book__body">
+    <div class="p-book__hero">
+      <Artwork src={hero} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 62rem, 92vw" />
       <p class="p-book__copy"><span>見たことのない景色と、</span><wbr /><span>美味しいがいっぱいの旅へ。</span></p>
-      <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 54rem) 30rem, 90vw" />
     </div>
-    <div class="p-chapter__prose">
-      <h3>ストーリー</h3>
-      <p>浅草の小さな屋台から始まった、アルマジロの兄とフェネックの弟の旅。</p>
-      <p>日本中、そして世界へーー屋台のグルメと出会いを通して、たくさんの人たちとつながっていく心あたたまる絵本です。</p>
-    </div>
-    <div class="p-chapter__gallery p-chapter__gallery--pair">
-      <Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-      <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
-      <Artwork src={market} alt="お店の前で食事をする兄弟" sizes="(min-width: 45rem) 35vw, 91vw" />
-    </div>
-    <div class="p-chapter__prose">
-      <h3>キャラクター紹介</h3>
-    </div>
-    <div class="p-chapter__people">
-      <div class="p-chapter__person">
-        <Artwork src={kei} alt="青い服のアルマジロのケイ" sizes="(min-width: 45rem) 9rem, 30vw" />
+    <div class="p-book__spread">
+      <div class="p-book__story">
         <div class="p-chapter__prose">
-          <h4>アルマジロの兄：ケイ</h4>
-          <p>しっかり者で読書好き。屋台のアイデア担当。旅の計画を立てるのが得意。</p>
-          <p>好きなもの：本・地図・ラーメン</p>
+          <h3>ストーリー</h3>
+          <p>浅草の小さな屋台から始まった、アルマジロの兄とフェネックの弟の旅。</p>
+          <p>日本中、そして世界へーー屋台のグルメと出会いを通して、たくさんの人たちとつながっていく心あたたまる絵本です。</p>
+        </div>
+        <div class="p-chapter__prose p-book__characters">
+          <h3>キャラクター紹介</h3>
+          <div class="p-chapter__people">
+            <div class="p-chapter__person">
+              <Artwork src={kei} alt="青い服のアルマジロのケイ" sizes="5rem" />
+              <div class="p-chapter__prose">
+                <h4>アルマジロの兄：ケイ</h4>
+                <p>しっかり者で読書好き。屋台のアイデア担当。旅の計画を立てるのが得意。</p>
+                <p>好きなもの：本・地図・ラーメン</p>
+              </div>
+            </div>
+            <div class="p-chapter__person">
+              <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="5rem" />
+              <div class="p-chapter__prose">
+                <h4>フェネック弟：ユウ</h4>
+                <p>お調子者で料理好き。食いしん坊で好奇心旺盛。新しいものにすぐワクワクする。</p>
+                <p>好きなもの：オムライス・スイーツ・冒検</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="p-chapter__person">
-        <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 45rem) 9rem, 30vw" />
-        <div class="p-chapter__prose">
-          <h4>フェネック弟：ユウ</h4>
-          <p>お調子者で料理好き。食いしん坊で好奇心旺盛。新しいものにすぐワクワクする。</p>
-          <p>好きなもの：オムライス・スイーツ・冒検</p>
-        </div>
-      </div>
+      <ul class="p-book__scenes" aria-label="絵本の場面">
+        <li><Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 59rem) 29vw, 90vw" /></li>
+        <li><Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 59rem) 29vw, 90vw" /></li>
+        <li><Artwork src={market} alt="お店の前で食事をする兄弟" sizes="(min-width: 59rem) 29vw, 90vw" /></li>
+        <li><Artwork src={kaminarimon} alt="雷門の提灯の下に並ぶ兄弟" sizes="(min-width: 59rem) 29vw, 90vw" /></li>
+      </ul>
     </div>
-    <div class="p-chapter__panels">
-      <div class="p-chapter__panel p-chapter__panel--note">
+    <div class="p-book__notes">
+      <div class="p-chapter__prose">
         <h3>作品について</h3>
         <p>「旅する浅草屋台」は、浅草を出発した兄弟が日本各地を旅しながら、地域の食や文化、人々との出会いを描く絵本プロジェクトです。このページでは、キャラクターや世界観、シーンの一部を ご紹介しています。</p>
       </div>
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>★制作できること</h3>
         <ul>
           <li>絵本・物語イラスト</li>
@@ -70,59 +86,172 @@ const { chapter } = Astro.props;
         </ul>
       </div>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>制作期間</dt><dd>2025年7月〜現在</dd></div>
-      <div><dt>作業範囲</dt><dd>ストーリー構成 / キャラクターデザイン / ページレイアウト / イラスト制作</dd></div>
-    </dl>
   </div>
 </ChapterSection>
 
 <style>
-  .p-book__lead {
+  .p-book__credits {
+    align-self: center;
+    align-content: center;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .p-book__credits dd span {
+    display: inline-block;
+  }
+
+  .p-book__hero {
     position: relative;
-    container-type: inline-size;
-    inline-size: min(100%, 90vw);
+    isolation: isolate;
   }
 
   .p-book__copy {
     position: absolute;
-    z-index: 1;
-    inset-block-start: 4%;
-    inset-inline-start: 7%;
-    inline-size: 70%;
+    inset-block-start: 0;
+    inset-inline: 0;
     margin: 0;
+    padding: clamp(0.45rem, 1.65vw, 1.5rem) 5% clamp(0.4rem, 1.6vw, 1.35rem);
+    background: linear-gradient(180deg, rgb(17 18 24 / 83%), rgb(17 18 24 / 65%) 67%, transparent);
     color: #f7f4ee;
-    font-size: clamp(0.875rem, 4.4cqi, 1.375rem);
+    font-size: clamp(0.8125rem, 2.05vw, 1.45rem);
     font-weight: 700;
-    line-height: 1.5;
-    text-shadow: 0 1px 3px rgb(10 20 32 / 65%);
+    line-height: 1.4;
+    text-shadow: 0 1px 2px rgb(17 18 24 / 70%);
   }
 
   .p-book__copy span {
     display: inline-block;
-    max-inline-size: 100%;
   }
 
-  .p-book__copy::before {
-    position: absolute;
-    z-index: -1;
-    inset: -0.45rem -0.3rem -0.4rem -0.55rem;
-    background: rgb(10 22 42 / 58%);
-    mask-image: linear-gradient(to right, transparent, black 0.55rem, black 86%, transparent),
-      linear-gradient(to bottom, transparent, black 0.45rem, black calc(100% - 0.4rem), transparent);
-    mask-composite: intersect;
-    content: "";
+  .p-book__spread,
+  .p-book__story,
+  .p-book__scenes,
+  .p-book__notes {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .p-book__spread,
+  .p-book__story {
+    align-content: start;
+    align-items: start;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+  }
+
+  .p-book__story :is(h3 + p, p + p) {
+    margin-block-start: 0.55rem;
+  }
+
+  .p-book__characters .p-chapter__people {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .p-book__characters .p-chapter__person {
+    display: grid;
+    grid-template-columns: minmax(3rem, 5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .p-book__characters :global(.c-artwork) {
+    inline-size: 100%;
+  }
+
+  .p-book__characters .p-chapter__prose > p + p {
+    margin-block-start: 0.35rem;
+  }
+
+  .p-book__scenes {
+    align-content: start;
+    gap: clamp(0.4rem, 1.15vw, 0.875rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-book__scenes li {
+    display: grid;
+    place-items: center;
+    background: var(--color-surface-neutral);
+    min-inline-size: 0;
+  }
+
+  .p-book__scenes :global(.c-artwork) {
+    inline-size: auto;
+    max-inline-size: 100%;
+    object-fit: contain;
+  }
+
+  .p-book__notes {
+    gap: 0.85rem 1.5rem;
+    padding: clamp(0.85rem, 2.35vw, 1.75rem);
+    background: var(--color-surface-neutral);
+  }
+
+  .p-book__notes ul {
+    margin-block: 0.5rem 0;
+    padding-inline-start: 1.25em;
+  }
+
+  @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-book__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      align-items: start;
+    }
+
+    :global(.p-chapter:has(> .p-book__credits) > .p-chapter__title) {
+      align-self: stretch;
+      align-content: center;
+    }
+
+    .p-book__credits {
+      align-self: stretch;
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-book__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-book__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 59rem) {
+    .p-book__spread {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    }
+
+    .p-book__scenes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .p-book__scenes li {
+      aspect-ratio: 1.08;
+    }
+
+    .p-book__scenes :global(.c-artwork) {
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 0;
+    }
   }
 
   @media (forced-colors: active) {
     .p-book__copy {
-      color: CanvasText;
       background: Canvas;
+      color: CanvasText;
       text-shadow: none;
-    }
-
-    .p-book__copy::before {
-      display: none;
     }
   }
 </style>
