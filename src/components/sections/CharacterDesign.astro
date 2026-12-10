@@ -30,108 +30,123 @@ const { chapter } = Astro.props;
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__panel p-chapter__panel--note">
+  <dl class="p-chapter__facts p-character__credits">
+    <div><dt>作品</dt><dd>オリジナルキャラクター</dd></div>
+    <div><dt>制作期間</dt><dd>2025年〜現在</dd></div>
+    <div><dt>作業範囲</dt><dd>キャラクターデザイン／イラスト／キャラクター設定</dd></div>
+  </dl>
+  <div class="p-chapter__body p-character__body">
+    <section class="p-character__panel p-chapter__prose">
       <h3>願いの亀</h3>
-      <div class="p-chapter__gallery p-chapter__gallery--four">
-        <Artwork src={wishTurtleListening} alt="目を閉じて耳を傾ける願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={wishTurtleSleeping} alt="青い甲羅を背負い眠る願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={wishTurtleSmile} alt="正面を向いて微笑む願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={wishTurtleSeated} alt="座って目を閉じる願いの亀" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-      </div>
-      <p>みんなの願いをのせて、ゆっくり歩く、やさしい亀の子。</p>
-      <dl class="p-chapter__facts">
-        <div><dt>性格</dt><dd>のんびり・やさしい・聞き上手</dd></div>
-        <div><dt>特徴</dt><dd>願いを受け取り、こうらが青く輝く</dd></div>
-        <div><dt>好き</dt><dd>きれいな景色・人の笑顔</dd></div>
-        <div><dt>役割</dt><dd>日常に小さな幸せを運ぶ</dd></div>
-        <div><dt>モチーフ</dt><dd>亀／願い／地域の自然</dd></div>
-      </dl>
-    </div>
-    <div class="p-chapter__panel p-chapter__panel--warm">
-      <h3>旅する浅草屋台</h3>
-      <p>主人公の兄弟といろんな国から集まった個性豊かな動物たち</p>
-      <h4>キャラクターラインナップ（抜粋）</h4>
-      <div class="p-chapter__people">
-        <div class="p-chapter__person">
-          <Artwork src={keiReading} alt="本を手にしたアルマジロのケイ" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>ケイ</h5>
-            <p>アルマジロ/浅草</p>
-            <p>考えるのが好きなお兄ちゃん。慎重でやさしくて、少し心配性。</p>
-          </div>
+      <div class="p-character__turtle">
+        <div class="p-character__setting p-chapter__prose">
+          <p>みんなの願いをのせて、ゆっくり歩く、やさしい亀の子。</p>
+          <dl class="p-chapter__facts">
+            <div><dt>性格</dt><dd>のんびり・やさしい・聞き上手</dd></div>
+            <div><dt>特徴</dt><dd>願いを受け取り、こうらが青く輝く</dd></div>
+            <div><dt>好き</dt><dd>きれいな景色・人の笑顔</dd></div>
+            <div><dt>役割</dt><dd>日常に小さな幸せを運ぶ</dd></div>
+            <div><dt>モチーフ</dt><dd>亀／願い／地域の自然</dd></div>
+          </dl>
         </div>
-        <div class="p-chapter__person">
-          <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>ユウ</h5>
-            <p>フェネック/浅草</p>
-            <p>食べるのが大好きな弟。いたずら好きで好奇心いっぱい。</p>
-          </div>
-        </div>
-        <div class="p-chapter__person">
-          <Artwork src={hao} alt="料理をするパンダのタンタン" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>タンタン</h5>
-            <p>パンダ／中国</p>
-            <p>元気で豪快な料理人。中華の味でみんなを笑顔にする。</p>
-          </div>
-        </div>
-        <div class="p-chapter__person">
-          <Artwork src={rio} alt="パンを手にしたカピバラのリオ" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>リオ</h5>
-            <p>カピバラ ／南米</p>
-            <p>のんびり屋でマイベース。旅が大好きで、みんなの癒し係</p>
-          </div>
-        </div>
-        <div class="p-chapter__person">
-          <Artwork src={liliLulu} alt="いちご飴を手にするリリとルル" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>リリ＆ルル</h5>
-            <p>ネズミ ／浅草</p>
-            <p>元気で明るいいちご飴好きの双子の姉妹。いつも一緒でどこでも仲良し。</p>
-          </div>
-        </div>
-        <div class="p-chapter__person">
-          <Artwork src={masa} alt="揚げ物を持つブルドッグのマサ" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>マサ</h5>
-            <p>ブルドッグ／浅草</p>
-            <p>豪快で明るい、揚げ物の達人。食べると元気が出る！</p>
-          </div>
-        </div>
-        <div class="p-chapter__person">
-          <Artwork src={yukimaru} alt="料理人の衣装を着たペンギンのユキマル" sizes="(min-width: 45rem) 10rem, 30vw" />
-          <div class="p-chapter__prose">
-            <h5>ユキマル</h5>
-            <p>ペンギン / 北極</p>
-            <p>真面目でクール。寿司作りが得意で旅の記録もつけている</p>
-          </div>
+        <div class="p-character__poses">
+          <Artwork src={wishTurtleListening} alt="目を閉じて耳を傾ける願いの亀" sizes="(min-width: 75rem) 11rem, 43vw" />
+          <Artwork src={wishTurtleSleeping} alt="青い甲羅を背負い眠る願いの亀" sizes="(min-width: 75rem) 11rem, 43vw" />
+          <Artwork src={wishTurtleSmile} alt="正面を向いて微笑む願いの亀" sizes="(min-width: 75rem) 11rem, 43vw" />
+          <Artwork src={wishTurtleSeated} alt="座って目を閉じる願いの亀" sizes="(min-width: 75rem) 11rem, 43vw" />
         </div>
       </div>
-      <h4>世界観・設定</h4>
-      <div class="p-chapter__gallery p-chapter__gallery--single">
-        <Artwork src={asakusaCart} alt="赤と黄の屋根が付いた浅草の屋台" sizes="18rem" />
+    </section>
+    <section class="p-character__street">
+      <div class="p-character__panel p-chapter__prose">
+        <h3>旅する浅草屋台</h3>
+        <p>主人公の兄弟といろんな国から集まった個性豊かな動物たち</p>
+        <h4>キャラクターラインナップ（抜粋）</h4>
+        <div class="p-character__lineup">
+          <div class="p-character__person">
+            <Artwork src={keiReading} alt="本を手にしたアルマジロのケイ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>ケイ</h5>
+              <p>アルマジロ/浅草</p>
+              <p>考えるのが好きなお兄ちゃん。慎重でやさしくて、少し心配性。</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>ユウ</h5>
+              <p>フェネック/浅草</p>
+              <p>食べるのが大好きな弟。いたずら好きで好奇心いっぱい。</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={hao} alt="料理をするパンダのタンタン" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>タンタン</h5>
+              <p>パンダ／中国</p>
+              <p>元気で豪快な料理人。中華の味でみんなを笑顔にする。</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={rio} alt="パンを手にしたカピバラのリオ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>リオ</h5>
+              <p>カピバラ ／南米</p>
+              <p>のんびり屋でマイベース。旅が大好きで、みんなの癒し係</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={liliLulu} alt="いちご飴を手にするリリとルル" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>リリ＆ルル</h5>
+              <p>ネズミ ／浅草</p>
+              <p>元気で明るいいちご飴好きの双子の姉妹。いつも一緒でどこでも仲良し。</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={masa} alt="揚げ物を持つブルドッグのマサ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>マサ</h5>
+              <p>ブルドッグ／浅草</p>
+              <p>豪快で明るい、揚げ物の達人。食べると元気が出る！</p>
+            </div>
+          </div>
+          <div class="p-character__person">
+            <Artwork src={yukimaru} alt="料理人の衣装を着たペンギンのユキマル" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <div class="p-chapter__prose">
+              <h5>ユキマル</h5>
+              <p>ペンギン / 北極</p>
+              <p>真面目でクール。寿司作りが得意で旅の記録もつけている</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
-    </div>
-    <div class="p-chapter__panel p-chapter__panel--warm">
+      <div class="p-character__panel p-character__world p-chapter__prose">
+        <h4>世界観・設定</h4>
+        <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
+        <Artwork src={asakusaCart} alt="赤と黄の屋根が付いた浅草の屋台" sizes="(min-width: 75rem) 11rem, 45vw" />
+      </div>
+    </section>
+    <section class="p-character__panel p-chapter__prose">
       <h3>オリジナルゲーム用キャラクター</h3>
-      <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 53rem, 90vw" />
-      <div class="p-chapter__gallery p-chapter__gallery--pair">
-        <Artwork src={sign} alt="夜の学校で案内板の文字を指す手" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={schoolLight} alt="夜の学校で塔を照らす光" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={clockTower} alt="フクロウの時計と少年" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={schoolboyPoses} alt="赤い上着と黄の上着を着た少年の表情とポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={owlClock} alt="フクロウの顔が付いた時計" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-        <Artwork src={school} alt="時計のある夜の校舎" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
-      </div>
       <p>物語の進行に合わせて、背景・キャラクター・謎解きの場面を1ページずつ制作しています。</p>
-    </div>
-    <div class="p-chapter__panel p-chapter__panel--note">
-      <h3>キャラクターデザイン</h3>
-      <p>物語や地域の魅力が伝わるよう、キャラクターの性格や背景を考えながらデザインしています。表情・ポーズ・衣装・小物などを整理し、絵本やSNS、スタンプ、ゲームなど、それぞれの用途に展開できるキャラクター制作をしています。</p>
+      <div class="p-character__game">
+        <Artwork src={safe} alt="金庫を開く少年" sizes="(min-width: 75rem) 30rem, 90vw" />
+        <div class="p-character__game-cuts">
+          <Artwork src={sign} alt="夜の学校で案内板の文字を指す手" sizes="(min-width: 75rem) 9rem, 45vw" />
+          <Artwork src={schoolLight} alt="夜の学校で塔を照らす光" sizes="(min-width: 75rem) 9rem, 45vw" />
+          <Artwork src={clockTower} alt="フクロウの時計と少年" sizes="(min-width: 75rem) 9rem, 45vw" />
+          <Artwork src={schoolboyPoses} alt="赤い上着と黄の上着を着た少年の表情とポーズ" sizes="(min-width: 75rem) 9rem, 45vw" />
+          <Artwork src={owlClock} alt="フクロウの顔が付いた時計" sizes="(min-width: 75rem) 9rem, 45vw" />
+          <Artwork src={school} alt="時計のある夜の校舎" sizes="(min-width: 75rem) 9rem, 45vw" />
+        </div>
+      </div>
+    </section>
+    <div class="p-character__notes">
+      <div class="p-chapter__prose">
+        <h3>キャラクターデザイン</h3>
+        <p>物語や地域の魅力が伝わるよう、キャラクターの性格や背景を考えながらデザインしています。表情・ポーズ・衣装・小物などを整理し、絵本やSNS、スタンプ、ゲームなど、それぞれの用途に展開できるキャラクター制作をしています。</p>
+      </div>
       <ul>
         <li>キャラクター設定</li>
         <li>全身</li>
@@ -140,10 +155,185 @@ const { chapter } = Astro.props;
         <li>絵本・SNS・スタンプ・ゲームへの展開</li>
       </ul>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>作品</dt><dd>オリジナルキャラクター</dd></div>
-      <div><dt>制作期間</dt><dd>2025年〜現在</dd></div>
-      <div><dt>作業範囲</dt><dd>キャラクターデザイン／イラスト／キャラクター設定</dd></div>
-    </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-character__body {
+    --character-paper: #faf7f0;
+    --character-inset: #f4e6cf;
+    gap: clamp(0.8rem, 2.2vw, 1.6rem);
+  }
+
+  .p-character__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border-block-end: 1px solid var(--color-rule);
+    align-content: center;
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-character__panel {
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: clamp(0.75rem, 1.6vw, 1.1rem);
+    border-radius: 0.8rem;
+    background: var(--character-paper);
+  }
+
+  .p-character__body h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.4;
+  }
+
+  .p-character__body h4 {
+    margin: 0.65rem 0 0;
+    font-size: 1rem;
+  }
+
+  .p-character__turtle,
+  .p-character__street,
+  .p-character__game,
+  .p-character__notes {
+    display: grid;
+    align-items: start;
+    min-inline-size: 0;
+    gap: clamp(0.65rem, 1.7vw, 1.2rem);
+  }
+
+  .p-character__setting {
+    padding: 0.65rem;
+    border-radius: 0.45rem;
+    background: var(--character-inset);
+    font-size: 0.875rem;
+  }
+
+  .p-character__setting .p-chapter__facts {
+    margin-block: 0.5rem 0;
+  }
+
+  .p-character__poses,
+  .p-character__lineup,
+  .p-character__game-cuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    min-inline-size: 0;
+    gap: 0.6rem;
+  }
+
+  .p-character__poses :global(.c-artwork),
+  .p-character__person :global(.c-artwork) {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .p-character__poses :global(.c-artwork) {
+    mix-blend-mode: multiply;
+  }
+
+  .p-character__person {
+    min-inline-size: 0;
+    margin-block-start: 0.45rem;
+    font-size: 0.875rem;
+  }
+
+  .p-character__person h5 {
+    margin: 0 0 0.12rem;
+    font-size: 0.9375rem;
+  }
+
+  .p-character__person p + p {
+    margin-block-start: 0.25rem;
+  }
+
+  .p-character__world h4 {
+    margin: 0;
+  }
+
+  .p-character__world :global(.c-artwork) {
+    max-inline-size: 10rem;
+    margin-inline: auto;
+  }
+
+  .p-character__game :global(.c-artwork) {
+    border-radius: 0.5rem;
+  }
+
+  .p-character__game-cuts :global(.c-artwork) {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .p-character__notes {
+    padding: clamp(0.8rem, 2vw, 1.4rem);
+    background: #ededed;
+  }
+
+  .p-character__notes ul {
+    margin: 0;
+    padding-inline-start: 1.15em;
+  }
+
+  @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-character__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-character__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-character__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-character__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-character__turtle,
+    .p-character__street,
+    .p-character__game,
+    .p-character__notes {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .p-character__turtle {
+      grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .p-character__street {
+      grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 0.26fr);
+      align-items: stretch;
+    }
+
+    .p-character__game {
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .p-character__poses {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .p-character__lineup {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .p-character__game-cuts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .p-character__lineup {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+  }
+</style>
