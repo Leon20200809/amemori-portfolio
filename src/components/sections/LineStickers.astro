@@ -34,16 +34,12 @@ const artworks = [
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__panel p-chapter__panel--note">
-      <p>日常のやり取りで使いやすい表情とポーズを意識し、親しみやすいキャラクターで制作しています。キャラクターの個性が伝わる、やさしく楽しいスタンプを目指しました。</p>
-      <ul>
-        <li>LINEスタンプ制作</li>
-        <li>絵文字制作</li>
-        <li>キャラクターデザイン</li>
-        <li>SNS向け素材</li>
-      </ul>
-    </div>
+  <dl class="p-chapter__facts p-line__credits">
+    <div><dt>販売</dt><dd>LINE STORE</dd></div>
+    <div><dt>制作内容</dt><dd>キャラクターデザイン・スタンプ制作</dd></div>
+    <div><dt>使用ツール</dt><dd>CLIP STUDIO PAINT・Procreate</dd></div>
+  </dl>
+  <div class="p-chapter__body p-line__body">
     <div class="p-line-gallery">
       <h3>制作イラスト</h3>
       <ul class="p-line-gallery__list" role="list">
@@ -52,6 +48,17 @@ const artworks = [
             <Artwork {...artwork} sizes="(min-width: 75rem) 14rem, (min-width: 62rem) 23vw, (min-width: 45rem) 30vw, 46vw" limitToSource />
           </li>
         ))}
+      </ul>
+    </div>
+    <div class="p-line__notes">
+      <div class="p-chapter__prose">
+        <p>日常のやり取りで使いやすい表情とポーズを意識し、親しみやすいキャラクターで制作しています。キャラクターの個性が伝わる、やさしく楽しいスタンプを目指しました。</p>
+      </div>
+      <ul>
+        <li>LINEスタンプ制作</li>
+        <li>絵文字制作</li>
+        <li>キャラクターデザイン</li>
+        <li>SNS向け素材</li>
       </ul>
     </div>
     <nav class="p-line-store" aria-labelledby="line-store-heading">
@@ -81,15 +88,32 @@ const artworks = [
         aria-label="あめもりのLINEスタンプ一覧（新しいタブで開きます）"
       >あめもりのLINEスタンプ一覧 <span aria-hidden="true">↗</span></a>
     </nav>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>販売</dt><dd>LINE STORE</dd></div>
-      <div><dt>制作内容</dt><dd>キャラクターデザイン・スタンプ制作</dd></div>
-      <div><dt>使用ツール</dt><dd>CLIP STUDIO PAINT・Procreate</dd></div>
-    </dl>
   </div>
 </ChapterSection>
 
 <style>
+  .p-line__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-line__notes {
+    display: grid;
+    gap: 0.8rem 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.45rem);
+    background: #ededed;
+  }
+
+  .p-line__notes ul {
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
   .p-line-gallery {
     display: grid;
     gap: 0.75rem;
@@ -117,6 +141,28 @@ const artworks = [
   }
 
   @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-line__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-line__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-line__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-line__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-line__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
     .p-line-gallery__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
