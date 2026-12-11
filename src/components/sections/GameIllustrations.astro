@@ -11,11 +11,12 @@ const { chapter } = Astro.props as { chapter: Chapter };
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__prose">
-      <h3>オリジナル謎解きゲーム</h3>
-      <p>共同企画・キャラクター・背景イラスト</p>
-    </div>
+  <div class="p-chapter__prose p-game__credits">
+    <h3>オリジナル謎解きゲーム</h3>
+    <p>共同企画・キャラクター・背景イラスト</p>
+    <p>作業範囲: キャラクターデザイン / 背景イラスト/物語演出</p>
+  </div>
+  <div class="p-chapter__body p-game__body">
     <div class="p-game__lead">
       <Artwork
         src={safe}
@@ -40,28 +41,52 @@ const { chapter } = Astro.props as { chapter: Chapter };
         sizes="(min-width: 54rem) 23rem, (min-width: 45rem) 45vw, 92vw"
       />
     </div>
-    <div class="p-chapter__panel p-chapter__panel--note">
-      <h3>作品について</h3>
-      <p>
-        夜の学校を舞台に、フクロウの時計と魔法の鍵を手がかりに謎を解くオリジナルゲーム。物語性のあるキャラクターと、光と影を活かした
-        幻想的な背景を制作しました。
-      </p>
+    <div class="p-game__notes">
+      <div class="p-chapter__prose">
+        <h3>作品について</h3>
+        <p>
+          夜の学校を舞台に、フクロウの時計と魔法の鍵を手がかりに謎を解くオリジナルゲーム。物語性のあるキャラクターと、光と影を活かした
+          幻想的な背景を制作しました。
+        </p>
+      </div>
       <ul class="p-chapter__features">
         <li>オリジナルキャラクター</li>
         <li>背景/小物イラスト</li>
         <li>物語に沿った場面演出</li>
         <li>謎解きの世界観づくり</li>
       </ul>
-      <p>作業範囲: キャラクターデザイン / 背景イラスト/物語演出</p>
     </div>
   </div>
 </ChapterSection>
 
 <style>
+  .p-game__credits {
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: 0.65rem 0.85rem;
+    border-block-end: 1px solid var(--color-rule);
+    align-content: center;
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-game__credits h3 {
+    font-size: 1rem;
+  }
+
+  .p-game__credits > * + * {
+    margin-block-start: 0.25rem;
+  }
+
   .p-game__lead,
   .p-game__scenes {
     inline-size: min(100%, 48rem);
     margin-inline: auto;
+  }
+
+  .p-game__lead :global(.c-artwork),
+  .p-game__scenes :global(.c-artwork) {
+    border-radius: 0.55rem;
   }
 
   .p-game__scenes {
@@ -74,13 +99,44 @@ const { chapter } = Astro.props as { chapter: Chapter };
     object-fit: scale-down;
   }
 
-  .p-chapter__panel .p-chapter__features {
+  .p-game__notes {
+    display: grid;
+    gap: clamp(0.75rem, 2vw, 1.4rem);
+    padding: clamp(0.8rem, 2vw, 1.4rem);
+    background: #ededed;
+  }
+
+  .p-game__notes .p-chapter__features {
     display: grid;
     gap: 0.4rem;
+    align-content: start;
+    margin: 0;
     padding-inline-start: 1.25rem;
   }
 
   @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-game__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-game__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-game__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-game__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-game__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
     .p-game__scenes {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
