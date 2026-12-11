@@ -47,33 +47,37 @@ const emojis = [
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__work-group">
+  <dl class="p-chapter__facts p-discord__credits">
+    <div><dt>制作期間</dt><dd>2026年9月～10月（1ヶ月）</dd></div>
+    <div><dt>作業範囲</dt><dd>イラストデザイン／配布企画</dd></div>
+  </dl>
+  <div class="p-chapter__body p-discord__body">
+    <div class="p-chapter__work-group p-discord__band">
+      <div class="p-chapter__prose">
+        <p>オリジナルキャラクター「ユウ」のDiscord用絵文字を40種類制作し、無料で配布しました。日常や季節のシーンで使える、かわいくて便利な絵文字セットです。</p>
+      </div>
       <div class="p-discord__gallery p-discord__gallery--lead">
         <Artwork src={morningEmoji} alt="頭の上に黄色い光が描かれたユウの挨拶" sizes="8rem" limitToSource />
         <Artwork src={festivalFan} alt="赤いうちわを持つユウ" sizes="8rem" limitToSource />
         <Artwork src={sleepingStars} alt="星の下で布団に入るユウとケイ" sizes="8rem" limitToSource />
       </div>
-      <div class="p-chapter__prose">
-        <p>オリジナルキャラクター「ユウ」のDiscord用絵文字を40種類制作し、無料で配布しました。日常や季節のシーンで使える、かわいくて便利な絵文字セットです。</p>
-      </div>
     </div>
-    <div class="p-chapter__panel p-chapter__panel--warm">
+    <div class="p-chapter__panel p-discord__band">
       <h3>絵文字一覧（抜粋）</h3>
       <div class="p-discord__gallery">
         {emojis.map((emoji) => <Artwork {...emoji} sizes="5rem" limitToSource />)}
       </div>
     </div>
-    <div class="p-chapter__work-group">
+    <div class="p-chapter__work-group p-discord__band">
       <h3>使用イメージ</h3>
       <Artwork src={discordExample} alt="Discordのメッセージでユウの絵文字を使った例" sizes="(min-width: 75rem) 35rem, 90vw" limitToSource />
     </div>
-    <div class="p-chapter__panels">
-      <div class="p-chapter__panel p-chapter__panel--note">
+    <div class="p-discord__notes">
+      <div class="p-chapter__prose">
         <h3>企画・制作について</h3>
         <p>季節のイベントや日常シーンで使える、使いやすさと可愛さを両立した絵文字を制作しました。SNSやコミュニティでの交流がもっと楽しくなるよう、キャラクターの魅力を活かしたデザインにしました。</p>
       </div>
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>仕様・利用条件</h3>
         <ul>
           <li>全40種類（PNG 128x128px）</li>
@@ -83,14 +87,50 @@ const emojis = [
         </ul>
       </div>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>制作期間</dt><dd>2026年9月～10月（1ヶ月）</dd></div>
-      <div><dt>作業範囲</dt><dd>イラストデザイン／配布企画</dd></div>
-    </dl>
   </div>
 </ChapterSection>
 
 <style>
+  .p-discord__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-discord__band,
+  .p-discord__notes {
+    min-inline-size: 0;
+    padding: clamp(0.8rem, 2vw, 1.45rem);
+  }
+
+  .p-discord__band {
+    background: #faf7f0;
+    border-radius: 0.8rem;
+  }
+
+  .p-discord__band :global(.c-artwork) {
+    margin-inline: auto;
+  }
+
+  .p-discord__band > :global(.c-artwork) {
+    border-radius: 0.45rem;
+  }
+
+  .p-discord__notes {
+    display: grid;
+    gap: 0.8rem 1.4rem;
+    background: #ededed;
+  }
+
+  .p-discord__notes ul {
+    margin-block: 0.5rem 0;
+    padding-inline-start: 1.25em;
+  }
+
   .p-discord__gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 4.125rem));
@@ -117,6 +157,28 @@ const emojis = [
   }
 
   @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-discord__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-discord__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-discord__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-discord__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-discord__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
     .p-discord__gallery:not(.p-discord__gallery--lead) {
       grid-template-columns: repeat(9, minmax(0, 4.125rem));
     }
