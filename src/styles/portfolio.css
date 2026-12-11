@@ -231,7 +231,8 @@ body {
 }
 
 .p-chapter__title span:last-child {
-  text-wrap: balance;
+  text-wrap: wrap;
+  word-break: auto-phrase;
 }
 
 @media (min-width: 75rem) {
