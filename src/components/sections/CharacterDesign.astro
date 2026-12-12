@@ -122,9 +122,11 @@ const { chapter } = Astro.props;
         </div>
       </div>
       <div class="p-character__panel p-character__world p-chapter__prose">
-        <h4>世界観・設定</h4>
-        <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
-        <Artwork src={asakusaCart} alt="赤と黄の屋根が付いた浅草の屋台" sizes="(min-width: 75rem) 11rem, 45vw" />
+        <div class="p-character__world-copy">
+          <h4>世界観・設定</h4>
+          <p>浅草の台を旅する動物たち。それぞれの出身園の文化や好きなものを持ち寄りながら、さまざまな場所で出会い。新しい発見をしていきます。</p>
+        </div>
+        <Artwork src={asakusaCart} alt="赤と黄の屋根が付いた浅草の屋台" sizes="(min-width: 45rem) 13rem, 10rem" />
       </div>
     </section>
     <section class="p-character__panel p-chapter__prose">
@@ -290,6 +292,10 @@ const { chapter } = Astro.props;
     margin: 0;
   }
 
+  .p-character__world-copy p {
+    margin-block-start: 0.65rem;
+  }
+
   .p-character__world :global(.c-artwork) {
     max-inline-size: 10rem;
     margin-inline: auto;
@@ -333,7 +339,6 @@ const { chapter } = Astro.props;
     }
 
     .p-character__turtle,
-    .p-character__street,
     .p-character__game,
     .p-character__notes {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -344,9 +349,16 @@ const { chapter } = Astro.props;
       align-items: center;
     }
 
-    .p-character__street {
-      grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 0.26fr);
-      align-items: stretch;
+    .p-character__world {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.45fr);
+      align-items: center;
+      column-gap: 1rem;
+    }
+
+    .p-character__world :global(.c-artwork) {
+      max-inline-size: 13rem;
+      margin-block: 0;
     }
 
     .p-character__game {
