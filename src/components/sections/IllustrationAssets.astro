@@ -102,20 +102,35 @@ const { chapter } = Astro.props;
         <ul class="p-illustrations__contact-links">
           <li>
             <a class="p-illustrations__contact-link" href="https://coconala.com/users/18892">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/message-square.svg" width="24" height="24" alt="" />
+              </span>
               <span>ココナラ｜<wbr /><span class="p-illustrations__contact-label">イラスト制作サービス</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">
+                <span class="p-illustrations__contact-action">見る</span> ↗
+              </span>
             </a>
           </li>
           <li>
-            <a class="p-illustrations__contact-link" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
+            <a class="p-illustrations__contact-link p-illustrations__contact-link--instagram" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/camera.svg" width="24" height="24" alt="" />
+              </span>
               <span>Instagram｜<wbr /><span class="p-illustrations__contact-label">作品・制作過程の紹介</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">
+                <span class="p-illustrations__contact-action">見る</span> ↗
+              </span>
             </a>
           </li>
           <li>
             <a class="p-illustrations__contact-link" href="https://coconala.com/contents_market/search?user_id=18892">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/shopping-bag.svg" width="24" height="24" alt="" />
+              </span>
               <span>ココナラ<wbr />コンテンツマーケット｜<wbr /><span class="p-illustrations__contact-label">素材販売</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">
+                <span class="p-illustrations__contact-action">見る</span> ↗
+              </span>
             </a>
           </li>
         </ul>
@@ -196,15 +211,20 @@ const { chapter } = Astro.props;
   }
 
   .p-illustrations__contact-link {
+    --contact-accent: linear-gradient(#07c8b5, #07c8b5);
+    --contact-tint: #e2f8f3;
+    --contact-ink: #07574e;
+
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.6rem;
     min-block-size: 2.75rem;
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--color-rule);
     border-radius: 1rem;
-    background: var(--color-paper);
+    background: var(--contact-accent) top / 100% 0.1875rem no-repeat,
+      var(--color-paper);
     box-shadow: 0 2px 6px rgb(37 37 34 / 8%);
     color: var(--color-ink);
     font-size: 0.9375rem;
@@ -214,19 +234,39 @@ const { chapter } = Astro.props;
     text-decoration: none;
   }
 
+  .p-illustrations__contact-link--instagram {
+    --contact-accent: linear-gradient(105deg, #7542b5, #d93d85, #ef8d56);
+    --contact-tint: #faeaf3;
+    --contact-ink: #732b60;
+  }
+
+  .p-illustrations__contact-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.65rem;
+    background: var(--contact-tint);
+  }
+
   .p-illustrations__contact-label {
     display: inline-block;
     max-inline-size: 100%;
   }
 
   .p-illustrations__contact-arrow {
-    display: grid;
-    place-items: center;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    border-radius: 50%;
-    background: var(--color-focus);
-    color: var(--color-paper);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+    min-inline-size: 1.75rem;
+    min-block-size: 1.75rem;
+    padding-inline: 0.4rem;
+    border-radius: 99rem;
+    background: var(--contact-tint);
+    color: var(--contact-ink);
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 
   .p-illustrations__contact-link:focus-visible {
@@ -236,8 +276,18 @@ const { chapter } = Astro.props;
 
   @media (hover: hover) {
     .p-illustrations__contact-link:hover {
-      border-color: var(--color-focus);
+      border-color: var(--contact-ink);
       box-shadow: 0 3px 9px rgb(37 37 34 / 13%);
+    }
+  }
+
+  @media (max-width: 27rem) {
+    .p-illustrations__contact-link {
+      column-gap: 0.45rem;
+    }
+
+    .p-illustrations__contact-action {
+      display: none;
     }
   }
 
