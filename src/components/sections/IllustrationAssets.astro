@@ -99,10 +99,25 @@ const { chapter } = Astro.props;
       <div class="p-chapter__prose">
         <h3>ご依頼・お問い合わせ</h3>
         <p>イラスト制作のご相談・お見積もり</p>
-        <ul>
-          <li><a href="https://coconala.com/users/18892">ココナラ｜イラスト制作サービス</a></li>
-          <li><a href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">Instagram｜作品・制作過程の紹介</a></li>
-          <li><a href="https://coconala.com/contents_market/search?user_id=18892">ココナラコンテンツマーケット｜素材販売</a></li>
+        <ul class="p-illustrations__contact-links">
+          <li>
+            <a class="p-illustrations__contact-link" href="https://coconala.com/users/18892">
+              <span>ココナラ｜<wbr /><span class="p-illustrations__contact-label">イラスト制作サービス</span></span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="p-illustrations__contact-link" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
+              <span>Instagram｜<wbr /><span class="p-illustrations__contact-label">作品・制作過程の紹介</span></span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="p-illustrations__contact-link" href="https://coconala.com/contents_market/search?user_id=18892">
+              <span>ココナラ<wbr />コンテンツマーケット｜<wbr /><span class="p-illustrations__contact-label">素材販売</span></span>
+              <span class="p-illustrations__contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
         </ul>
         <p>各サービスページよりお気軽にお問い合わせください</p>
       </div>
@@ -170,6 +185,60 @@ const { chapter } = Astro.props;
   .p-illustrations__notes ul {
     margin-block: 0.5rem 0;
     padding-inline-start: 1.25em;
+  }
+
+  .p-illustrations__notes .p-illustrations__contact-links {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 0;
+    margin-block: 0.65rem;
+    list-style: none;
+  }
+
+  .p-illustrations__contact-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 1rem;
+    background: var(--color-paper);
+    box-shadow: 0 2px 6px rgb(37 37 34 / 8%);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .p-illustrations__contact-label {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .p-illustrations__contact-arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-focus);
+    color: var(--color-paper);
+  }
+
+  .p-illustrations__contact-link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .p-illustrations__contact-link:hover {
+      border-color: var(--color-focus);
+      box-shadow: 0 3px 9px rgb(37 37 34 / 13%);
+    }
   }
 
   @media (min-width: 45rem) {
