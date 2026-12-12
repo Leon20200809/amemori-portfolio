@@ -1,6 +1,8 @@
 ---
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
+import ContactLinkCards from "../ContactLinkCards.astro";
+import { coconalaContactLinks } from "../../data/contact-links";
 import type { Chapter } from "../../data/portfolio";
 import bookIntroduction from "../../assets/works/asakusa-book/book-introduction.webp";
 import thumbnailPortrait from "../../assets/works/social/thumbnail-portrait.webp";
@@ -23,6 +25,15 @@ interface Props {
 }
 
 const { chapter } = Astro.props;
+const contactLinks = [
+  ...coconalaContactLinks,
+  {
+    kind: "instagram",
+    service: ["Instagram"],
+    description: "作品・制作の紹介",
+    href: "https://www.instagram.com/yatai.project?exln=ZmJrNHY2czhvb2F1&utm_source=qr",
+  },
+] as const;
 ---
 
 <ChapterSection chapter={chapter}>
@@ -85,11 +96,7 @@ const { chapter } = Astro.props;
       <div class="p-chapter__prose">
         <h3>ご依頼・お問い合わせ</h3>
         <p>SNS用イラスト制作のご相談・お見積もり</p>
-        <ul>
-          <li><a href="https://coconala.com/users/18892">ココナラ｜イラスト制作サービス</a></li>
-          <li><a href="https://www.instagram.com/yatai.project?exln=ZmJrNHY2czhvb2F1&amp;utm_source=qr">Instagram｜作品・制作の紹介</a></li>
-          <li><a href="https://coconala.com/contents_market/search?user_id=18892">ココナラコンテンツマーケット｜素材販売</a></li>
-        </ul>
+        <ContactLinkCards links={contactLinks} />
         <p>サービスページよりお気軽にお問い合わせください</p>
       </div>
     </div>
