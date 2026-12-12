@@ -6,55 +6,42 @@ const links = [
     label: "Instagram",
     href: "https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&utm_source=qr",
     icon: "camera",
+    tone: "instagram",
   },
   {
     label: "制作依頼",
     href: "https://coconala.com/users/18892",
-    icon: "message",
+    icon: "message-square",
+    tone: "coconala",
   },
   {
     label: "素材販売",
     href: "https://coconala.com/contents_market/search?user_id=18892",
-    icon: "bag",
+    icon: "shopping-bag",
+    tone: "coconala",
   },
   {
     label: "LINE",
     href: lineStoreAuthorUrl,
-    icon: "chat",
+    icon: "message-circle",
+    tone: "line",
   },
 ] as const;
 ---
 
 <ul class="p-external-links" role="list" aria-label="外部リンク">
-  {links.map(({ label, href, icon }) => (
+  {links.map(({ label, href, icon, tone }) => (
     <li>
       <a
         class="p-external-links__link"
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${icon === "chat" ? "LINE：あめもりのLINEスタンプ一覧" : label}（新しいタブで開きます）`}
+        aria-label={`${icon === "message-circle" ? "LINE：あめもりのLINEスタンプ一覧" : label}（新しいタブで開きます）`}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true" focusable="false">
-          {icon === "camera" && (
-            <>
-              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-              <circle cx="12" cy="12" r="3.8" />
-              <circle cx="17.2" cy="6.9" r="0.85" fill="currentColor" stroke="none" />
-            </>
-          )}
-          {icon === "message" && (
-            <path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm2.5 5h9m-9 4h6" />
-          )}
-          {icon === "chat" && (
-            <path d="M21 11.5C21 7.4 17 4 12 4s-9 3.4-9 7.5c0 2.5 1.4 4.7 3.7 6.1L6 21l4.7-2.2 1.3.2c5 0 9-3.4 9-7.5ZM8 11.5h8" />
-          )}
-          {icon === "bag" && (
-            <path d="M5 8h14l1.2 12H3.8L5 8Zm3.5 2V7a3.5 3.5 0 0 1 7 0v3" />
-          )}
-        </svg>
+        <span class="p-external-links__icon" data-tone={tone}>
+          <img src={`/icons/lucide/${icon}.svg`} width="16" height="16" alt="" />
+        </span>
         <span>{label}</span>
       </a>
     </li>
@@ -89,10 +76,27 @@ const links = [
     overflow-wrap: anywhere;
   }
 
-  .p-external-links__link svg {
+  .p-external-links__icon {
+    display: grid;
+    place-items: center;
+    border-radius: 0.35rem;
     inline-size: 1.25rem;
     block-size: 1.25rem;
     flex-shrink: 0;
+  }
+
+  .p-external-links__icon[data-tone="instagram"] {
+    background: linear-gradient(125deg, #e4d7fa, #f8cedf);
+  }
+
+  .p-external-links__icon[data-tone="coconala"] {
+    background: #c9f4ed;
+    box-shadow: inset 0 2px #07c8b5;
+  }
+
+  .p-external-links__icon[data-tone="line"] {
+    background: #d9f5e2;
+    box-shadow: inset 0 2px #06c755;
   }
 
   .p-external-links__link:focus-visible {
