@@ -1,0 +1,105 @@
+---
+import type { ContactLink } from "../data/contact-links";
+
+interface Props {
+  links: readonly ContactLink[];
+}
+
+const { links } = Astro.props;
+const icons = {
+  commission: "message-square",
+  market: "shopping-bag",
+  instagram: "camera",
+} as const;
+---
+
+<ul class="c-contact-link-cards" role="list">
+  {links.map(({ kind, service, description, href }) => (
+    <li>
+      <a
+        class:list={[
+          "c-contact-link-cards__link",
+          { "c-contact-link-cards__link--instagram": kind === "instagram" },
+        ]}
+        href={href}
+      >
+        <span class="c-contact-link-cards__icon">
+          <img src={`/icons/lucide/${icons[kind]}.svg`} width="24" height="24" alt="" />
+        </span>
+        <span>{service.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}｜<wbr /><span class="c-contact-link-cards__label">{description}</span></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .c-contact-link-cards {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 0;
+    margin-block: 0.65rem;
+    list-style: none;
+  }
+
+  .c-contact-link-cards__link {
+    --contact-accent: linear-gradient(#07c8b5, #07c8b5);
+    --contact-tint: #e2f8f3;
+    --contact-ink: #07574e;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 1rem;
+    background: var(--contact-accent) top / 100% 0.1875rem no-repeat,
+      var(--color-paper);
+    box-shadow: 0 2px 6px rgb(37 37 34 / 8%);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .c-contact-link-cards__link--instagram {
+    --contact-accent: linear-gradient(105deg, #7542b5, #d93d85, #ef8d56);
+    --contact-tint: #faeaf3;
+    --contact-ink: #732b60;
+  }
+
+  .c-contact-link-cards__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.65rem;
+    background: var(--contact-tint);
+  }
+
+  .c-contact-link-cards__label {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .c-contact-link-cards__link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .c-contact-link-cards__link:hover {
+      border-color: var(--contact-ink);
+      box-shadow: 0 3px 9px rgb(37 37 34 / 13%);
+    }
+  }
+
+  @media (max-width: 27rem) {
+    .c-contact-link-cards__link {
+      column-gap: 0.45rem;
+    }
+  }
+</style>
