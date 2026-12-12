@@ -106,20 +106,6 @@ const { chapter } = Astro.props;
                 <img src="/icons/lucide/message-square.svg" width="24" height="24" alt="" />
               </span>
               <span>ココナラ｜<wbr /><span class="p-illustrations__contact-label">イラスト制作サービス</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">
-                <span class="p-illustrations__contact-action">見る</span> ↗
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="p-illustrations__contact-link p-illustrations__contact-link--instagram" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
-              <span class="p-illustrations__contact-icon">
-                <img src="/icons/lucide/camera.svg" width="24" height="24" alt="" />
-              </span>
-              <span>Instagram｜<wbr /><span class="p-illustrations__contact-label">作品・制作過程の紹介</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">
-                <span class="p-illustrations__contact-action">見る</span> ↗
-              </span>
             </a>
           </li>
           <li>
@@ -128,9 +114,14 @@ const { chapter } = Astro.props;
                 <img src="/icons/lucide/shopping-bag.svg" width="24" height="24" alt="" />
               </span>
               <span>ココナラ<wbr />コンテンツマーケット｜<wbr /><span class="p-illustrations__contact-label">素材販売</span></span>
-              <span class="p-illustrations__contact-arrow" aria-hidden="true">
-                <span class="p-illustrations__contact-action">見る</span> ↗
+            </a>
+          </li>
+          <li>
+            <a class="p-illustrations__contact-link p-illustrations__contact-link--instagram" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/camera.svg" width="24" height="24" alt="" />
               </span>
+              <span>Instagram｜<wbr /><span class="p-illustrations__contact-label">作品・制作過程の紹介</span></span>
             </a>
           </li>
         </ul>
@@ -216,7 +207,7 @@ const { chapter } = Astro.props;
     --contact-ink: #07574e;
 
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 0.6rem;
     min-block-size: 2.75rem;
@@ -254,21 +245,6 @@ const { chapter } = Astro.props;
     max-inline-size: 100%;
   }
 
-  .p-illustrations__contact-arrow {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.2rem;
-    min-inline-size: 1.75rem;
-    min-block-size: 1.75rem;
-    padding-inline: 0.4rem;
-    border-radius: 99rem;
-    background: var(--contact-tint);
-    color: var(--contact-ink);
-    font-size: 0.8125rem;
-    white-space: nowrap;
-  }
-
   .p-illustrations__contact-link:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
@@ -284,10 +260,6 @@ const { chapter } = Astro.props;
   @media (max-width: 27rem) {
     .p-illustrations__contact-link {
       column-gap: 0.45rem;
-    }
-
-    .p-illustrations__contact-action {
-      display: none;
     }
   }
 
