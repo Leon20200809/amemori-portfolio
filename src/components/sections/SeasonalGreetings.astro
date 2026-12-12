@@ -19,29 +19,53 @@ const cards = [
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
+  <dl class="p-chapter__facts p-greetings__credits">
+    <div><dt>作品名</dt><dd>季節の挨拶テンプレート素材</dd></div>
+    <div><dt>制作期間</dt><dd>2025年～現在</dd></div>
+    <div><dt>担当</dt><dd>イラスト／デザイン／テンプレート制作</dd></div>
+  </dl>
+  <div class="p-chapter__body p-greetings__body">
     <div class="p-greetings__gallery">
       {cards.map((card) => <Artwork {...card} sizes="(min-width: 75rem) 18rem, (min-width: 45rem) 30vw, 90vw" />)}
     </div>
-    <div class="p-chapter__panel p-chapter__panel--note">
-      <h3>季節の挨拶テンプレート素材</h3>
-      <p>季節のごあいさつや日常のメッセージに使える、縦型のイラストテンプレートを制作しています。写真や文字を組み合わせやすい余白を残し、やさしく季節感が伝わるデザインを心がけています。</p>
-      <ul class="p-chapter__features">
+    <div class="p-greetings__notes">
+      <div class="p-chapter__prose">
+        <h3>季節の挨拶テンプレート素材</h3>
+        <p>季節のごあいさつや日常のメッセージに使える、縦型のイラストテンプレートを制作しています。写真や文字を組み合わせやすい余白を残し、やさしく季節感が伝わるデザインを心がけています。</p>
+      </div>
+      <ul>
         <li>季節のイラスト</li>
         <li>縦横対応可能</li>
         <li>写真・文字用の余白</li>
         <li>SNS・メッセージ用</li>
       </ul>
-      <dl class="p-chapter__facts">
-        <div><dt>作品名</dt><dd>季節の挨拶テンプレート素材</dd></div>
-        <div><dt>制作期間</dt><dd>2025年～現在</dd></div>
-        <div><dt>担当</dt><dd>イラスト／デザイン／テンプレート制作</dd></div>
-      </dl>
     </div>
   </div>
 </ChapterSection>
 
 <style>
+  .p-greetings__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-greetings__notes {
+    display: grid;
+    gap: 0.8rem 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.45rem);
+    background: #ededed;
+  }
+
+  .p-greetings__notes ul {
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
   .p-greetings__gallery {
     display: grid;
     gap: clamp(1.25rem, 2vw, 1.65rem);
@@ -53,10 +77,32 @@ const cards = [
     inline-size: min(100%, 25rem);
     aspect-ratio: 233 / 313;
     object-fit: scale-down;
-    outline: 1px solid var(--color-rule);
+    border-radius: 0.55rem;
   }
 
   @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-greetings__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-greetings__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-greetings__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-greetings__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-greetings__notes {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+
+
     .p-greetings__gallery {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }

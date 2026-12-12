@@ -33,10 +33,16 @@ const { chapter } = Astro.props;
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__work-group">
+  <dl class="p-chapter__facts p-illustrations__credits">
+    <div><dt>制作期間</dt><dd>2023年〜現在（継続中）</dd></div>
+    <div><dt>制作範囲</dt><dd>キャラクターデザイン／似顔絵／イラスト素材制作</dd></div>
+    <div><dt>使用ツール</dt><dd>Procreate／CLIP STUDIO PAINT／Canva</dd></div>
+  </dl>
+  <div class="p-chapter__body p-illustrations__body">
+    <section class="p-illustrations__band">
       <h3>キャラクター・表情差分</h3>
-      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>オリジナルキャラクターや、LINEスタンプなどの表情バリエーションです</p></div>
+      <div class="p-illustrations__images p-illustrations__images--6">
         <Artwork src={morning} alt="目覚まし時計と布団の中のユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={doorwayKei} alt="扉から顔を出すケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -44,11 +50,11 @@ const { chapter } = Astro.props;
         <Artwork src={turtleCook} alt="屋台で調理する亀のキャラクター" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={panda} alt="料理人の服を着たパンダ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p>オリジナルキャラクターや、LINEスタンプなどの表情バリエーションです</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-illustrations__band">
       <h3>似顔絵・人物イラスト</h3>
-      <div class="p-chapter__gallery p-chapter__gallery--top p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>家族やご友人の似顔絵、キャラクターデザインなど、幅広く制作しています</p></div>
+      <div class="p-illustrations__images p-illustrations__images--6">
         <Artwork src={groupPortrait} alt="大人ふたりと子どもふたりの似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={redCapPose} alt="赤い帽子の人物のポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={redCapFront} alt="赤い帽子の人物の正面ポーズ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
@@ -56,32 +62,31 @@ const { chapter } = Astro.props;
         <Artwork src={couple} alt="肩を寄せ合うふたりの似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={family} alt="子どもと犬を囲む家族の似顔絵" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p>家族やご友人の似顔絵、キャラクターデザインなど、幅広く制作しています</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-illustrations__band">
       <h3>季節の素材・LINEスタンプ</h3>
-      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>季節のイベントや日常使いできる、LINEスタンプ・アイコン素材です。</p></div>
+      <div class="p-illustrations__images p-illustrations__images--5">
         <Artwork src={hello} alt="「こんにちは Hello!」と挨拶する兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={fireworks} limitToSource alt="花火を背景にしたユウのアイコン" sizes="128px" />
         <Artwork src={swimming} limitToSource alt="浮き輪に乗るユウのアイコン" sizes="128px" />
         <Artwork src={nightIcon} alt="星空の下、布団に入ったユウと小さなケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={festival} limitToSource alt="うちわを持つユウのアイコン" sizes="128px" />
       </div>
-      <div class="p-chapter__prose"><p>季節のイベントや日常使いできる、LINEスタンプ・アイコン素材です。</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-illustrations__band">
       <h3>絵本・背景イラスト</h3>
-      <div class="p-chapter__gallery p-chapter__gallery--top p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p> 旅する浅草屋台の世界観を中心に、絵本やストーリーの1シーン、背景イラストを制作しています。</p></div>
+      <div class="p-illustrations__images p-illustrations__images--5">
         <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bench} alt="夕焼けの公園のベンチに座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bowlStall} alt="大きなどんぶりの屋台と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p> 旅する浅草屋台の世界観を中心に、絵本やストーリーの1シーン、背景イラストを制作しています。</p></div>
-    </div>
-    <div class="p-chapter__panels">
-      <div class="p-chapter__panel p-chapter__panel--note">
+    </section>
+    <div class="p-illustrations__notes">
+      <div class="p-chapter__prose">
         <h3>作品・素材について</h3>
         <ul>
           <li>オリジナル作品「旅する浅草屋台」</li>
@@ -91,21 +96,203 @@ const { chapter } = Astro.props;
           <li>日常や物語を彩るイラストを制作</li>
         </ul>
       </div>
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>ご依頼・お問い合わせ</h3>
         <p>イラスト制作のご相談・お見積もり</p>
-        <ul>
-          <li><a href="https://coconala.com/users/18892">ココナラ｜イラスト制作サービス</a></li>
-          <li><a href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">Instagram｜作品・制作過程の紹介</a></li>
-          <li><a href="https://coconala.com/contents_market/search?user_id=18892">ココナラコンテンツマーケット｜素材販売</a></li>
+        <ul class="p-illustrations__contact-links">
+          <li>
+            <a class="p-illustrations__contact-link" href="https://coconala.com/users/18892">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/message-square.svg" width="24" height="24" alt="" />
+              </span>
+              <span>ココナラ｜<wbr /><span class="p-illustrations__contact-label">イラスト制作サービス</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="p-illustrations__contact-link" href="https://coconala.com/contents_market/search?user_id=18892">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/shopping-bag.svg" width="24" height="24" alt="" />
+              </span>
+              <span>ココナラ<wbr />コンテンツマーケット｜<wbr /><span class="p-illustrations__contact-label">素材販売</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="p-illustrations__contact-link p-illustrations__contact-link--instagram" href="https://www.instagram.com/yatai.project?jplx=ZmJrNHY2czhvb2F1&amp;utm_source=qr">
+              <span class="p-illustrations__contact-icon">
+                <img src="/icons/lucide/camera.svg" width="24" height="24" alt="" />
+              </span>
+              <span>Instagram｜<wbr /><span class="p-illustrations__contact-label">作品・制作過程の紹介</span></span>
+            </a>
+          </li>
         </ul>
         <p>各サービスページよりお気軽にお問い合わせください</p>
       </div>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>制作期間</dt><dd>2023年〜現在（継続中）</dd></div>
-      <div><dt>制作範囲</dt><dd>キャラクターデザイン／似顔絵／イラスト素材制作</dd></div>
-      <div><dt>使用ツール</dt><dd>Procreate／CLIP STUDIO PAINT／Canva</dd></div>
-    </dl>
   </div>
 </ChapterSection>
+
+<style>
+  .p-illustrations__body {
+    gap: clamp(0.8rem, 1.85vw, 1.4rem);
+  }
+
+  .p-illustrations__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    font-size: 0.8125rem;
+  }
+
+  .p-illustrations__band,
+  .p-illustrations__notes {
+    min-inline-size: 0;
+    padding: clamp(0.75rem, 1.7vw, 1.25rem);
+  }
+
+  .p-illustrations__band {
+    background: #faf7f0;
+    border-radius: 0.8rem;
+  }
+
+  .p-illustrations__band h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  }
+
+  .p-illustrations__band .p-chapter__prose {
+    max-inline-size: none;
+    margin-block: 0.15rem 0.65rem;
+  }
+
+  .p-illustrations__images,
+  .p-illustrations__notes {
+    display: grid;
+    gap: clamp(0.5rem, 1.45vw, 1.05rem);
+  }
+
+  .p-illustrations__images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+  }
+
+  .p-illustrations__images :global(.c-artwork) {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .p-illustrations__notes {
+    background: #ededed;
+  }
+
+  .p-illustrations__notes ul {
+    margin-block: 0.5rem 0;
+    padding-inline-start: 1.25em;
+  }
+
+  .p-illustrations__notes .p-illustrations__contact-links {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 0;
+    margin-block: 0.65rem;
+    list-style: none;
+  }
+
+  .p-illustrations__contact-link {
+    --contact-accent: linear-gradient(#07c8b5, #07c8b5);
+    --contact-tint: #e2f8f3;
+    --contact-ink: #07574e;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 1rem;
+    background: var(--contact-accent) top / 100% 0.1875rem no-repeat,
+      var(--color-paper);
+    box-shadow: 0 2px 6px rgb(37 37 34 / 8%);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .p-illustrations__contact-link--instagram {
+    --contact-accent: linear-gradient(105deg, #7542b5, #d93d85, #ef8d56);
+    --contact-tint: #faeaf3;
+    --contact-ink: #732b60;
+  }
+
+  .p-illustrations__contact-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.65rem;
+    background: var(--contact-tint);
+  }
+
+  .p-illustrations__contact-label {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .p-illustrations__contact-link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .p-illustrations__contact-link:hover {
+      border-color: var(--contact-ink);
+      box-shadow: 0 3px 9px rgb(37 37 34 / 13%);
+    }
+  }
+
+  @media (max-width: 27rem) {
+    .p-illustrations__contact-link {
+      column-gap: 0.45rem;
+    }
+  }
+
+  @media (min-width: 45rem) {
+    :global(.p-chapter:has(> .p-illustrations__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-illustrations__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-illustrations__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-illustrations__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-illustrations__images {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .p-illustrations__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 59rem) {
+    .p-illustrations__images { grid-template-columns: repeat(var(--art-columns), minmax(0, 1fr)); }
+    .p-illustrations__images--5 { --art-columns: 5; }
+    .p-illustrations__images--6 { --art-columns: 6; }
+  }
+</style>

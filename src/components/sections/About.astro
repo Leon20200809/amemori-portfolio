@@ -2,13 +2,13 @@
 import Artwork from "../Artwork.astro";
 import ChapterSection from "../ChapterSection.astro";
 import type { Chapter } from "../../data/portfolio";
-import mapBoy from "../../assets/works/about/map-boy.webp";
-import drinks from "../../assets/works/about/drinks.webp";
+import mapBoy from "../../assets/works/about/map-boy-collage.webp";
+import drinks from "../../assets/works/about/drinks-collage.webp";
 import turtle from "../../assets/works/about/blue-turtle-landscape.webp";
-import green from "../../assets/works/about/green-outfit.webp";
-import blue from "../../assets/works/about/blue-outfit.webp";
-import red from "../../assets/works/about/red-outfit.webp";
-import coaster from "../../assets/works/about/roller-coaster.webp";
+import green from "../../assets/works/about/green-outfit-collage.webp";
+import blue from "../../assets/works/about/blue-outfit-collage.webp";
+import red from "../../assets/works/about/red-outfit-collage.webp";
+import coaster from "../../assets/works/about/roller-coaster-collage.webp";
 import orange from "../../assets/works/about/orange-outfit.webp";
 import stickers from "../../assets/works/about/stickers.webp";
 
@@ -21,12 +21,11 @@ const trio = [
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__prose">
-      <p>フェネックのユウや動物キャラクターを中心に、絵本風のやさしい世界を描いています。<br />LINEスタンプや絵文字も制作しながら、「旅する浅草屋台」シリーズを通して日常に小さな物語を届けています。</p>
-      <p>Instagram : @yatai.project</p>
-    </div>
-
+  <div class="p-chapter__prose p-about__intro">
+    <p>フェネックのユウや動物キャラクターを中心に、絵本風のやさしい世界を描いています。<br />LINEスタンプや絵文字も制作しながら、「旅する浅草屋台」シリーズを通して日常に小さな物語を届けています。</p>
+    <p>Instagram : @yatai.project</p>
+  </div>
+  <div class="p-chapter__body p-about__body">
     <div class="p-about__collage">
       <div class="p-about__row p-about__row--top">
         <Artwork src={mapBoy} alt="地図を持つ少年" sizes="(min-width: 45rem) 32vw, 92vw" />
@@ -46,11 +45,11 @@ const trio = [
     </div>
 
     <div class="p-about__notes">
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>イラストについて</h3>
         <p>やさしい色合いと、親しみやすいキャラクターを大切に、絵本のようなあたたかい世界を描いています。動物キャラクターや似顔絵を中心に、物語のあるイラスト、LINEスタンプ、SNS用イラストなどを制作しています。</p>
       </div>
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>制作できること</h3>
         <ul>
           <li>キャラクターデザイン</li>
@@ -65,39 +64,109 @@ const trio = [
 </ChapterSection>
 
 <style>
+  .p-about__intro {
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: 0.65rem 0.85rem;
+    border-block-end: 1px solid var(--color-rule);
+    align-content: center;
+    color: var(--color-quiet);
+    font-size: 0.875rem;
+  }
+
   .p-about__collage,
   .p-about__row,
   .p-about__trio,
   .p-about__notes {
     display: grid;
-    gap: clamp(0.6rem, 2vw, 1.25rem);
+    min-inline-size: 0;
     align-items: center;
+    gap: clamp(0.5rem, 1.35vw, 1rem);
+  }
+
+  .p-about__row--top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p-about__row--top > :global(:last-child) {
+    grid-column: 1 / -1;
+    inline-size: min(72%, 15rem);
+    justify-self: center;
   }
 
   .p-about__row--bottom {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 
   .p-about__trio {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
+    gap: 0.4rem;
+  }
+
+  .p-about__trio :global(.c-artwork) {
+    block-size: clamp(5rem, 15vw, 11rem);
+    object-fit: contain;
+  }
+
+  .p-about__row--middle > :global(.c-artwork) {
+    justify-self: center;
+    max-inline-size: 24rem;
+  }
+
+  .p-about__row--bottom > :global(.c-artwork) {
+    max-inline-size: 24rem;
+    justify-self: center;
   }
 
   .p-about__notes {
-    align-items: stretch;
+    padding: clamp(0.85rem, 2vw, 1.5rem);
+    align-items: start;
+    background: #ededed;
+  }
+
+  .p-about__notes ul {
+    margin-block: 0.5rem 0;
+    padding-inline-start: 1.25em;
   }
 
   @media (min-width: 45rem) {
-    .p-about__row--top {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    :global(.p-chapter:has(> .p-about__intro)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     }
 
-    .p-about__row--middle {
-      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    :global(.p-chapter:has(> .p-about__intro) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-about__intro {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-about__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-about__row--top {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+    }
+
+    .p-about__row--top > :global(.c-artwork) {
+      grid-column: auto;
+      inline-size: 100%;
+      max-inline-size: none;
+      block-size: clamp(11rem, 24vw, 18rem);
+      object-fit: contain;
+    }
+
+    .p-about__row--middle,
+    .p-about__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .p-about__notes {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      inline-size: 88%;
+      justify-self: center;
     }
   }
 </style>

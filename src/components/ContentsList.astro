@@ -18,29 +18,3 @@ const { chapters } = Astro.props;
     </li>
   ))}
 </ol>
-
-<style>
-  .p-contents__link {
-    position: relative;
-    grid-template-columns: 1.8rem minmax(0, 1fr);
-    column-gap: 0.85rem;
-  }
-
-  .p-contents__link::before {
-    position: absolute;
-    inset-block: 0;
-    /* リンクの内側余白・番号列・列間の中央を合わせる。 */
-    inset-inline-start: calc(0.375rem + 1.8rem + 0.425rem);
-    border-inline-start: 1px solid var(--color-rule);
-    content: "";
-    pointer-events: none;
-  }
-
-  .p-contents__link span:first-child {
-    white-space: nowrap;
-  }
-
-  .p-contents__link span:last-child {
-    letter-spacing: 0.025em;
-  }
-</style>
