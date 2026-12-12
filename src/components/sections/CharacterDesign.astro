@@ -58,13 +58,13 @@ const { chapter } = Astro.props;
       </div>
     </section>
     <section class="p-character__street">
-      <div class="p-character__panel p-chapter__prose">
+      <div class="p-character__panel p-character__cast p-chapter__prose">
         <h3>旅する浅草屋台</h3>
         <p>主人公の兄弟といろんな国から集まった個性豊かな動物たち</p>
         <h4>キャラクターラインナップ（抜粋）</h4>
         <div class="p-character__lineup">
           <div class="p-character__person">
-            <Artwork src={keiReading} alt="本を手にしたアルマジロのケイ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={keiReading} alt="本を手にしたアルマジロのケイ" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>ケイ</h5>
               <p>アルマジロ/浅草</p>
@@ -72,7 +72,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={yu} alt="団子を手にしたフェネックのユウ" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>ユウ</h5>
               <p>フェネック/浅草</p>
@@ -80,7 +80,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={hao} alt="料理をするパンダのタンタン" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={hao} alt="料理をするパンダのタンタン" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>タンタン</h5>
               <p>パンダ／中国</p>
@@ -88,7 +88,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={rio} alt="パンを手にしたカピバラのリオ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={rio} alt="パンを手にしたカピバラのリオ" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>リオ</h5>
               <p>カピバラ ／南米</p>
@@ -96,7 +96,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={liliLulu} alt="いちご飴を手にするリリとルル" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={liliLulu} alt="いちご飴を手にするリリとルル" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>リリ＆ルル</h5>
               <p>ネズミ ／浅草</p>
@@ -104,7 +104,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={masa} alt="揚げ物を持つブルドッグのマサ" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={masa} alt="揚げ物を持つブルドッグのマサ" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>マサ</h5>
               <p>ブルドッグ／浅草</p>
@@ -112,7 +112,7 @@ const { chapter } = Astro.props;
             </div>
           </div>
           <div class="p-character__person">
-            <Artwork src={yukimaru} alt="料理人の衣装を着たペンギンのユキマル" sizes="(min-width: 75rem) 6rem, 38vw" />
+            <Artwork src={yukimaru} alt="料理人の衣装を着たペンギンのユキマル" sizes="(min-width: 64rem) 12rem, (min-width: 45rem) 20vw, (min-width: 22rem) 43vw, 85vw" />
             <div class="p-chapter__prose">
               <h5>ユキマル</h5>
               <p>ペンギン / 北極</p>
@@ -216,7 +216,6 @@ const { chapter } = Astro.props;
   }
 
   .p-character__poses,
-  .p-character__lineup,
   .p-character__game-cuts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -235,9 +234,46 @@ const { chapter } = Astro.props;
     mix-blend-mode: multiply;
   }
 
+  .p-character__cast {
+    container: character-cast / inline-size;
+  }
+
+  .p-character__lineup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem 0.75rem;
+    margin-block-start: 0.45rem;
+  }
+
+  @container character-cast (min-width: 18rem) {
+    .p-character__lineup {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container character-cast (min-width: 26rem) {
+    .p-character__lineup {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container character-cast (min-width: 34rem) {
+    .p-character__lineup {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .p-character__person {
+      grid-column: span 2;
+    }
+
+    .p-character__person:nth-child(5) {
+      grid-column: 2 / span 2;
+    }
+  }
+
   .p-character__person {
     min-inline-size: 0;
-    margin-block-start: 0.45rem;
     font-size: 0.875rem;
   }
 
@@ -322,18 +358,8 @@ const { chapter } = Astro.props;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .p-character__lineup {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
     .p-character__game-cuts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 75rem) {
-    .p-character__lineup {
-      grid-template-columns: repeat(7, minmax(0, 1fr));
     }
   }
 </style>
