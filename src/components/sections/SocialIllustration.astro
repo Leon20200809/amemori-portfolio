@@ -26,48 +26,53 @@ const { chapter } = Astro.props;
 ---
 
 <ChapterSection chapter={chapter}>
-  <div class="p-chapter__body">
-    <div class="p-chapter__work-group">
+  <dl class="p-chapter__facts p-social__credits">
+    <div><dt>サイト</dt><dd><a href="https://coconala.com/users/18892">https://coconala.com/users/18892</a></dd></div>
+    <div><dt>制作期間</dt><dd>2023年1月~現在(継続中)</dd></div>
+    <div><dt>作業範囲</dt><dd>SNS用イラスト/サムネイル制作</dd></div>
+  </dl>
+  <div class="p-chapter__body p-social__body">
+    <section class="p-social__band">
       <h3>Instagram投稿画像・カルーセル</h3>
-      <div class="p-chapter__gallery p-social__gallery--carousel p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>作品紹介や告知など、さまざまなテーマで制作しています。</p></div>
+      <div class="p-social__images p-social__images--4">
         <Artwork src={cover} alt="夕暮れの街を車窓から眺める兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={eveningStreet} alt="夜の商店街を歩く兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bookIntroduction} alt="旅する浅草屋台の題字と並んで座る兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={foodStall} alt="屋台が並ぶ夕暮れの街と兄弟" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p>作品紹介や告知など、さまざまなテーマで制作しています。</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-social__band">
       <h3>SNS用サムネイル・バナー</h3>
-      <div class="p-chapter__gallery p-social__gallery--banners p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>ココナラなど、用途に合わせたデザインも制作しています。</p></div>
+      <div class="p-social__images p-social__images--5 p-social__images--banners">
         <Artwork src={thumbnailPortrait} alt="似顔絵制作サービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailRetouch} alt="絵本のレタッチ事例を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailTracing} alt="イラストのトレースと着色を紹介するサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailStorybook} alt="AIイラストに絵本の世界観を加えるサービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={thumbnailChat} alt="チャット相談サービスのサムネイル" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p>ココナラなど、用途に合わせたデザインも制作しています。</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-social__band">
       <h3>LINEスタンプ・アイコン</h3>
-      <div class="p-chapter__gallery p-chapter__gallery--single p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>日常で使えるスタンプや、SNSアイコンも制作しています。</p></div>
+      <div class="p-social__images p-social__images--1">
         <Artwork src={hello} alt="「こんにちは Hello!」と挨拶する兄弟" sizes="(min-width: 21rem) 18rem, 90vw" />
       </div>
-      <div class="p-chapter__prose"><p>日常で使えるスタンプや、SNSアイコンも制作しています。</p></div>
-    </div>
-    <div class="p-chapter__work-group">
+    </section>
+    <section class="p-social__band">
       <h3>その他・装飾素材</h3>
-      <div class="p-chapter__gallery p-chapter__panel p-chapter__panel--warm p-chapter__work-surface">
+      <div class="p-chapter__prose"><p>SNSを彩る素材や、背景・フレーム素材なども制作しています。</p></div>
+      <div class="p-social__images p-social__images--5">
         <Artwork src={frame} alt="白い案内枠を持つユウ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={backpack} alt="リュックを背負って歩くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={blueJacketKei} alt="青い上着を着たケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={bearWave} alt="青い服を着て手を振るクマ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
         <Artwork src={writing} alt="ノートを書くケイ" sizes="(min-width: 75rem) 17rem, (min-width: 45rem) 29vw, 45vw" />
       </div>
-      <div class="p-chapter__prose"><p>SNSを彩る素材や、背景・フレーム素材なども制作しています。</p></div>
-    </div>
-    <div class="p-chapter__panels">
-      <div class="p-chapter__panel p-chapter__panel--note">
+    </section>
+    <div class="p-social__notes">
+      <div class="p-chapter__prose">
         <h3>SNS用素材について</h3>
         <ul>
           <li>キャラクターを活かした投稿画像・バナー</li>
@@ -77,7 +82,7 @@ const { chapter } = Astro.props;
           <li>統一感のある世界観でのデザイン展開</li>
         </ul>
       </div>
-      <div class="p-chapter__panel p-chapter__panel--note">
+      <div class="p-chapter__prose">
         <h3>ご依頼・お問い合わせ</h3>
         <p>SNS用イラスト制作のご相談・お見積もり</p>
         <ul>
@@ -88,25 +93,138 @@ const { chapter } = Astro.props;
         <p>サービスページよりお気軽にお問い合わせください</p>
       </div>
     </div>
-    <dl class="p-chapter__facts p-chapter__facts--credits">
-      <div><dt>サイト</dt><dd><a href="https://coconala.com/users/18892">https://coconala.com/users/18892</a></dd></div>
-      <div><dt>制作期間</dt><dd>2023年1月~現在(継続中)</dd></div>
-      <div><dt>作業範囲</dt><dd>SNS用イラスト/サムネイル制作</dd></div>
-    </dl>
   </div>
 </ChapterSection>
 
 <style>
-  .p-social__gallery--carousel > :global(.c-artwork),
-  .p-social__gallery--banners > :global(.c-artwork) {
-    object-fit: scale-down;
+  .p-social__body {
+    gap: clamp(0.8rem, 1.85vw, 1.4rem);
   }
 
-  .p-social__gallery--carousel > :global(.c-artwork) {
+  .p-social__credits {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    align-content: center;
+    border-block-end: 1px solid var(--color-rule);
+    color: var(--color-quiet);
+    overflow-wrap: anywhere;
+    font-size: 0.8125rem;
+  }
+
+  .p-social__band,
+  .p-social__notes {
+    min-inline-size: 0;
+    padding: clamp(0.75rem, 1.7vw, 1.25rem);
+  }
+
+  .p-social__band {
+    background: #faf7f0;
+    border-radius: 0.8rem;
+  }
+
+  .p-social__band h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  }
+
+  .p-social__band .p-chapter__prose {
+    max-inline-size: none;
+    margin-block: 0.15rem 0.65rem;
+  }
+
+  .p-social__images,
+  .p-social__notes {
+    display: grid;
+    gap: clamp(0.5rem, 1.45vw, 1.05rem);
+  }
+
+  .p-social__images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+  }
+
+  .p-social__images :global(.c-artwork) {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .p-social__images--4 :global(.c-artwork) {
     aspect-ratio: 7 / 10;
   }
 
-  .p-social__gallery--banners > :global(.c-artwork) {
+  .p-social__images--1 :global(.c-artwork) {
+    max-inline-size: 9rem;
+  }
+
+  .p-social__images--banners :global(.c-artwork) {
     aspect-ratio: 6 / 5;
+  }
+
+  .p-social__images--1 {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  @media (max-width: 29rem) {
+    .p-social__images--banners {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .p-social__notes {
+    background: #ededed;
+  }
+
+  .p-social__notes ul {
+    margin-block: 0.5rem 0;
+    padding-inline-start: 1.25em;
+  }
+
+  @media (min-width: 45rem) {
+    .p-social__band:has(> .p-social__images--1) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 9rem;
+      align-content: center;
+      align-items: center;
+      column-gap: 1rem;
+    }
+
+    .p-social__images--1 {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    :global(.p-chapter:has(> .p-social__credits)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    :global(.p-chapter:has(> .p-social__credits) > .p-chapter__title) {
+      align-content: center;
+    }
+
+    .p-social__credits {
+      border-block-start: 1px solid var(--color-rule);
+    }
+
+    .p-social__body {
+      grid-column: 1 / -1;
+    }
+
+    .p-social__images:not(.p-social__images--1) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .p-social__notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 59rem) {
+    .p-social__images:not(.p-social__images--1) { grid-template-columns: repeat(var(--art-columns), minmax(0, 1fr)); }
+    .p-social__images--4 { --art-columns: 4; }
+    .p-social__images--5 { --art-columns: 5; }
   }
 </style>
