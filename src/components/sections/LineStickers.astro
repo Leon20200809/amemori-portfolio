@@ -66,26 +66,26 @@ const artworks = [
       <ul class="p-line-store__products" role="list">
         {lineStoreProducts.map(({ kind, label, href }) => (
           <li>
-            <a
-              class="p-line-store__product"
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${kind}：${label}をLINE STOREで見る（新しいタブで開きます）`}
-            >
+            <div class="p-line-store__product">
               <span class="p-line-store__body">
                 <span class="p-line-store__kind">{kind}</span>
                 <span class="p-line-store__label">{label}</span>
                 <span class="p-line-store__description">LINE STOREで購入できます</span>
               </span>
-              <span class="p-line-store__destination">
+              <a
+                class="p-line-store__destination"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${kind}：${label}をLINE STOREで見る（新しいタブで開きます）`}
+              >
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                   <path d="M5 6h14v10H11l-4 3v-3H5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
                   <path d="M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
                 LINE STOREで見る <span aria-hidden="true">→</span>
-              </span>
-            </a>
+              </a>
+            </div>
           </li>
         ))}
       </ul>
@@ -281,6 +281,8 @@ const artworks = [
     background: var(--line-store-green);
     font-size: 0.95rem;
     font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
   }
 
   .p-line-store__destination svg {
@@ -300,30 +302,20 @@ const artworks = [
     font-weight: 700;
   }
 
-  .p-line-store__product:focus-visible,
+  .p-line-store__destination:focus-visible,
   .p-line-store__author:focus-visible {
     outline: 3px solid var(--line-store-green);
     outline-offset: 2px;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .p-line-store__product:hover {
-      border-color: #bfe9d2;
-      box-shadow: 0 8px 22px rgb(35 48 74 / 12%);
+    .p-line-store__destination:hover {
+      color: #fff;
+      background: #064f30;
     }
 
     .p-line-store__author:hover {
       background: #e6f7ec;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .p-line-store__product {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .p-line-store__product:hover {
-      transform: translateY(-2px);
     }
   }
 

@@ -62,6 +62,27 @@ const emojis = [
         <Artwork src={sleepingStars} alt="星の下で布団に入るユウとケイ" sizes="8rem" limitToSource />
       </div>
     </div>
+    <div class="p-discord-banner">
+      <span class="p-discord-banner__image">
+        <Artwork src={morningEmoji} alt="" sizes="(max-width: 40rem) 4.5rem, 6rem" limitToSource />
+      </span>
+      <span class="p-discord-banner__body">
+        <span class="p-discord-banner__badge">無料配布</span>
+        <span class="p-discord-banner__title">フェネックのユウ｜Discord絵文字40個</span>
+        <span id="discord-booth-terms" class="p-discord-banner__description">利用条件はBOOTHで確認</span>
+      </span>
+      <a
+        class="p-discord-banner__destination"
+        href="https://booth.pm/ja/items/9383978"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="フェネックのユウ Discord絵文字40個をBOOTHで無料ダウンロード（新しいタブで開きます）"
+        aria-describedby="discord-booth-terms"
+      >
+        <span><span class="p-discord-banner__word">BOOTHで</span><wbr /><span class="p-discord-banner__word">無料ダウンロード</span></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
     <div class="p-chapter__panel p-discord__band">
       <h3>絵文字一覧（抜粋）</h3>
       <div class="p-discord__gallery">
@@ -181,6 +202,129 @@ const emojis = [
 
     .p-discord__gallery:not(.p-discord__gallery--lead) {
       grid-template-columns: repeat(9, minmax(0, 4.125rem));
+    }
+  }
+
+  .p-discord-banner {
+    --discord-banner-accent: #5865f2;
+    --discord-banner-action: #4752c4;
+    position: relative;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    min-inline-size: 0;
+    max-inline-size: 55rem;
+    min-block-size: 8.375rem;
+    padding: 1.125rem 1.375rem;
+    overflow: hidden;
+    border: 1.5px solid #e3e3e3;
+    border-radius: 1rem;
+    color: #23304a;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(35 48 74 / 6%);
+    overflow-wrap: anywhere;
+  }
+
+  .p-discord-banner::before {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 0.25rem;
+    background: var(--discord-banner-accent);
+    content: "";
+  }
+
+  .p-discord-banner__image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-inline-size: 0;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: #faf7f0;
+  }
+
+  .p-discord-banner__image :global(.c-artwork) {
+    block-size: auto;
+    margin: 0;
+  }
+
+  .p-discord-banner__body {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+
+  .p-discord-banner__badge {
+    justify-self: start;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    color: var(--discord-banner-action);
+    background: #eef0ff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .p-discord-banner__title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .p-discord-banner__description {
+    color: #5a6577;
+    font-size: 0.85rem;
+  }
+
+  .p-discord-banner__destination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--discord-banner-action);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .p-discord-banner__word {
+    white-space: nowrap;
+  }
+
+  .p-discord-banner__destination:focus-visible {
+    outline: 3px solid var(--discord-banner-action);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .p-discord-banner__destination:hover {
+      color: #fff;
+      background: #3843a5;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .p-discord-banner {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      min-block-size: 0;
+      padding: 1rem;
+    }
+
+    .p-discord-banner__destination {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .p-discord-banner__destination {
+      border: 1px solid ButtonText;
     }
   }
 </style>
