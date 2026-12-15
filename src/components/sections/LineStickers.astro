@@ -15,8 +15,16 @@ import takeCare from "../../assets/works/line/take-care.webp";
 import waitingForYou from "../../assets/works/line/waiting-for-you.webp";
 import goodEvening from "../../assets/works/line/good-evening.webp";
 import trickOrTreat from "../../assets/works/line/trick-or-treat.webp";
+import ramuneSticker from "../../assets/works/line/summer-sticker-ramune.webp";
+import sunflowerEmoji from "../../assets/works/line/summer-emoji-sunflower.webp";
 
 const { chapter } = Astro.props as { chapter: Chapter };
+const productArtworks: Partial<
+  Record<(typeof lineStoreProducts)[number]["kind"], typeof ramuneSticker>
+> = {
+  スタンプ: ramuneSticker,
+  絵文字: sunflowerEmoji,
+};
 const artworks = [
   { src: niceToWorkWithYou, alt: "「よろしくお願いします」笑顔で並ぶ青い着物のキャラクターと白いキャラクター" },
   { src: thankYou, alt: "「ありがとうございます」紅葉を手に笑う青い着物のキャラクター" },
@@ -64,30 +72,47 @@ const artworks = [
     <nav class="p-line-store" aria-labelledby="line-store-heading">
       <h3 id="line-store-heading">販売ページ</h3>
       <ul class="p-line-store__products" role="list">
-        {lineStoreProducts.map(({ kind, label, href }) => (
-          <li>
-            <div class="p-line-store__product">
-              <span class="p-line-store__body">
-                <span class="p-line-store__kind">{kind}</span>
-                <span class="p-line-store__label">{label}</span>
-                <span class="p-line-store__description">LINE STOREで購入できます</span>
-              </span>
-              <a
-                class="p-line-store__destination"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${kind}：${label}をLINE STOREで見る（新しいタブで開きます）`}
-              >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M5 6h14v10H11l-4 3v-3H5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                LINE STOREで見る <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </li>
-        ))}
+        {lineStoreProducts.map(({ kind, label, href }) => {
+          const artwork = productArtworks[kind];
+          return (
+            <li>
+              <div class:list={[
+                "p-line-store__product",
+                { "p-line-store__product--with-artwork": artwork },
+              ]}>
+                {artwork && (
+                  <img
+                    class="p-line-store__artwork"
+                    src={artwork.src}
+                    width={artwork.width}
+                    height={artwork.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <span class="p-line-store__body">
+                  <span class="p-line-store__kind">{kind}</span>
+                  <span class="p-line-store__label">{label}</span>
+                  <span class="p-line-store__description">LINE STOREで購入できます</span>
+                </span>
+                <a
+                  class="p-line-store__destination"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${kind}：${label}をLINE STOREで見る（新しいタブで開きます）`}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M5 6h14v10H11l-4 3v-3H5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  LINE STOREで見る <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
       </ul>
       <a
         class="p-line-store__author"
@@ -233,6 +258,18 @@ const artworks = [
     box-shadow: 0 2px 10px rgb(35 48 74 / 6%);
   }
 
+  .p-line-store__product--with-artwork {
+    grid-template-columns: 6.625rem minmax(0, 1fr) auto;
+  }
+
+  .p-line-store__artwork {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
   .p-line-store__product::before {
     position: absolute;
     inset: 0 0 auto;
@@ -328,6 +365,21 @@ const artworks = [
     .p-line-store__product {
       grid-template-columns: minmax(0, 1fr);
       min-block-size: 0;
+    }
+
+    .p-line-store__product--with-artwork {
+      grid-template-columns:
+        clamp(4rem, 22vw - 0.25rem, 5.125rem) minmax(0, 1fr);
+      column-gap: 0.75rem;
+    }
+
+    .p-line-store__product--with-artwork .p-line-store__label,
+    .p-line-store__product--with-artwork .p-line-store__description {
+      text-wrap: pretty;
+    }
+
+    .p-line-store__product--with-artwork .p-line-store__destination {
+      grid-column: 1 / -1;
     }
   }
 
