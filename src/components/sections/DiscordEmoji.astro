@@ -62,14 +62,7 @@ const emojis = [
         <Artwork src={sleepingStars} alt="星の下で布団に入るユウとケイ" sizes="8rem" limitToSource />
       </div>
     </div>
-    <a
-      class="p-discord-banner"
-      href="https://booth.pm/ja/items/9383978"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="フェネックのユウ Discord絵文字40個をBOOTHで無料ダウンロード（新しいタブで開きます）"
-      aria-describedby="discord-booth-terms"
-    >
+    <div class="p-discord-banner">
       <span class="p-discord-banner__image">
         <Artwork src={morningEmoji} alt="" sizes="(max-width: 40rem) 4.5rem, 6rem" limitToSource />
       </span>
@@ -78,11 +71,18 @@ const emojis = [
         <span class="p-discord-banner__title">フェネックのユウ｜Discord絵文字40個</span>
         <span id="discord-booth-terms" class="p-discord-banner__description">利用条件はBOOTHで確認</span>
       </span>
-      <span class="p-discord-banner__destination">
+      <a
+        class="p-discord-banner__destination"
+        href="https://booth.pm/ja/items/9383978"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="フェネックのユウ Discord絵文字40個をBOOTHで無料ダウンロード（新しいタブで開きます）"
+        aria-describedby="discord-booth-terms"
+      >
         <span><span class="p-discord-banner__word">BOOTHで</span><wbr /><span class="p-discord-banner__word">無料ダウンロード</span></span>
         <span aria-hidden="true">↗</span>
-      </span>
-    </a>
+      </a>
+    </div>
     <div class="p-chapter__panel p-discord__band">
       <h3>絵文字一覧（抜粋）</h3>
       <div class="p-discord__gallery">
@@ -223,7 +223,6 @@ const emojis = [
     color: #23304a;
     background: #fff;
     box-shadow: 0 2px 10px rgb(35 48 74 / 6%);
-    text-decoration: none;
     overflow-wrap: anywhere;
   }
 
@@ -291,31 +290,23 @@ const emojis = [
     font-size: 0.95rem;
     font-weight: 800;
     text-align: center;
+    cursor: pointer;
+    text-decoration: none;
   }
 
   .p-discord-banner__word {
     white-space: nowrap;
   }
 
-  .p-discord-banner:focus-visible {
+  .p-discord-banner__destination:focus-visible {
     outline: 3px solid var(--discord-banner-action);
     outline-offset: 2px;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .p-discord-banner:hover {
-      border-color: #c8cdf9;
-      box-shadow: 0 8px 22px rgb(35 48 74 / 12%);
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .p-discord-banner {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .p-discord-banner:hover {
-      transform: translateY(-2px);
+    .p-discord-banner__destination:hover {
+      color: #fff;
+      background: #3843a5;
     }
   }
 
