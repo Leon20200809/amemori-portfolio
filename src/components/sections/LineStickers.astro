@@ -16,11 +16,15 @@ import waitingForYou from "../../assets/works/line/waiting-for-you.webp";
 import goodEvening from "../../assets/works/line/good-evening.webp";
 import trickOrTreat from "../../assets/works/line/trick-or-treat.webp";
 import ramuneSticker from "../../assets/works/line/summer-sticker-ramune.webp";
+import sunflowerEmoji from "../../assets/works/line/summer-emoji-sunflower.webp";
 
 const { chapter } = Astro.props as { chapter: Chapter };
 const productArtworks: Partial<
   Record<(typeof lineStoreProducts)[number]["kind"], typeof ramuneSticker>
-> = { スタンプ: ramuneSticker };
+> = {
+  スタンプ: ramuneSticker,
+  絵文字: sunflowerEmoji,
+};
 const artworks = [
   { src: niceToWorkWithYou, alt: "「よろしくお願いします」笑顔で並ぶ青い着物のキャラクターと白いキャラクター" },
   { src: thankYou, alt: "「ありがとうございます」紅葉を手に笑う青い着物のキャラクター" },
@@ -262,6 +266,8 @@ const artworks = [
     display: block;
     inline-size: 100%;
     block-size: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
   }
 
   .p-line-store__product::before {
